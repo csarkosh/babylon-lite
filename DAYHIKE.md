@@ -23,7 +23,7 @@ needed, the sixth's what the game costs as it streams its world past a moving ca
 what the game's passes cost: a pass broken only on a frame that reads what lies behind a surface, a
 pass with its own word on what it draws, one part of a picture drawn in place; the eighth's what a
 load makes twice and what a mesh written in place costs a frame; the ninth's what a load holds the
-browser's GPU thread with while it compiles pipelines.
+browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory.
 
 Patches so far. Tag `v1.39.3-dayhike.1`:
 
@@ -385,6 +385,32 @@ asks of one frame fell from 25 to 29 to 6 to 11 (the game's own post chain asks 
 together) and the most shader modules of one frame from 50 to 58 to 12 to 16; the low tier draws the same
 bytes at its six standing views once loaded (at the trailhead one load of two came out a few pixels
 apart, as loads of one build at times do).
+
+Tag `v1.39.3-dayhike.10`, counted on Cape Sorrow's people, five models whose clips are baked into tables of
+52 bones by 3,214 frames, each 10.7 MB in `rgba32float` (four texels a bone):
+
+- **A baked table can hold a bone in fewer texels: the `layout` option of `bakeVatMany`,
+  `createVatBakeResult` and `createVatBakeResults`.** Unset or `"matrix"` is the table as it was, four
+  texels a bone, and the bake records the same calls and the same bytes. `"rows"` keeps the matrix's
+  first three rows (the fourth is 0,0,0,1 in every table Day Hike and Cape Sorrow bake), three texels,
+  exact. `"rigid"` keeps a unit quaternion, a translation and one scale, two texels, exact for a matrix
+  that is a turn, a move and one size and off by its shear and the spread of its axes' lengths where
+  it is not (a bake that is not, by more than a picture shows, is the caller's to find: use `"rows"`).
+  The shader rebuilds the same `mat4` in `readMatrixFromVat`, the one place a bone is read, so the
+  weights' sum, the blend of two clips and everything after are the code they were; no code blends
+  texels, so a quaternion's sign does not matter. The mesh-feature bits 26 and 27 carry the layout to
+  the pipeline key, and the picker's projection is keyed by it. `VatBakeResult.layout` and
+  `VatData.layout` say which, and are absent for the matrix.
+
+The tenth tag's were proved on a stand-in device and on the game. Unset (or `"matrix"`), a bake of two
+prepared payloads makes the same texture and writes the same bytes as the ninth tag's file, and the matrix's
+vertex-stage text and the picker's projection are the same strings. `"rows"` decodes to exactly the
+matrix; `"rigid"` to within 1.2e-5 on elements up to 100 (float rounding). On Cape Sorrow's nine tables
+(every frame and bone, the corners of each model's bounds) a rigid table moves a point by 0.00005 to
+0.0037 mm for the four animals and two of the people, and by 0.012 to 0.055 mm for the other three
+people, whose matrices carry a shear of a few parts in 100,000. In the game, with those three on `"rows"`
+and the rest on `"rigid"`, the animation textures fell from 51.9 to 34.1 MB on the medium tier at 1280x720,
+and the people drew within what two loads of the unchanged build differ by, still and walking.
 
 Not patched yet, known to be wanted: a mesh that joins a recorded task built with what the mesh has
 (an instance list, a colour a vertex) where the task builds it at once with the scene's last build
