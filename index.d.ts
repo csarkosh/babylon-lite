@@ -1278,7 +1278,7 @@ export declare function bakeVat(engine: EngineContext, mesh: Mesh, groups: Anima
  * Bake sibling skinned meshes together. Every requested frame is evaluated once, then each mesh's
  * matching skeleton binding is copied. Byte-identical payloads share one ref-counted GPU texture.
  */
-export declare function bakeVatMany(engine: EngineContext, targets: readonly VatBakeTarget[], groups: readonly AnimationGroup[]): VatBakeResult[];
+export declare function bakeVatMany(engine: EngineContext, targets: readonly VatBakeTarget[], groups: readonly AnimationGroup[], opts?: VatTableOptions): VatBakeResult[];
 
 /** A {@link FreeCamera} with an explicit, mutable world-space up vector. */
 export declare interface BankedFreeCamera extends FreeCamera {
@@ -4299,11 +4299,11 @@ export declare function createUtilityLayer(mainScene: SceneContext, options?: Ut
 /** Upload an offline-prepared VAT payload and reconstruct the result consumed by {@link attachVat}.
  *  This performs no animation evaluation; callers are responsible for persisting and invalidating their
  *  prepared bytes when source animation data or their bake recipe changes. */
-export declare function createVatBakeResult(engine: EngineContext, prepared: PreparedVatBakeResult): VatBakeResult;
+export declare function createVatBakeResult(engine: EngineContext, prepared: PreparedVatBakeResult, opts?: VatTableOptions): VatBakeResult;
 
 /** Upload a batch of offline-prepared VAT payloads. Byte-identical sibling payloads share one texture,
  *  matching {@link bakeVatMany}. */
-export declare function createVatBakeResults(engine: EngineContext, prepared: readonly PreparedVatBakeResult[]): VatBakeResult[];
+export declare function createVatBakeResults(engine: EngineContext, prepared: readonly PreparedVatBakeResult[], opts?: VatTableOptions): VatBakeResult[];
 
 /** Create an XR camera for one eye. Matrices are populated each frame by
  *  {@link updateXrCameraForView}; `nearPlane`/`farPlane` are advisory only
@@ -17565,6 +17565,8 @@ export declare interface VatBakeResult {
     readonly texture: GPUTexture;
     readonly boneCount: number;
     readonly frameCount: number;
+    /** Present when the table was made with a `layout` other than `"matrix"`: how its texels hold a bone (see {@link VatLayout}). */
+    readonly layout?: VatLayout;
     /** Clip name → row range, for building the per-mesh/per-instance (fromRow,toRow,offset,fps) params. */
     readonly clips: Record<string, VatClip>;
     /** Present only when `captureBoneOrigins` was passed: bone index → the bone's posed origin per baked
@@ -17581,6 +17583,18 @@ export declare interface VatBakeResult {
      *  — and stay in lockstep with what the VAT vertex path renders. A requested index outside the skeleton's
      *  bone range is absent from the record. */
     readonly boneMatrices?: Record<number, Float32Array>;}
+
+/** How a baked table holds a bone's matrix, in `rgba32float` texels a row: `"matrix"` (the default) is the whole matrix, four texels;
+ *  `"rows"` its first three rows, three texels, exact (the fourth row is 0,0,0,1); `"rigid"` a unit quaternion, a translation and one
+ *  uniform scale, two texels, exact for a matrix that is a turn, a move and one size and off by the matrix's shear and the difference of its
+ *  axes' lengths otherwise. The shader rebuilds the same matrix at the one place it reads a bone. */
+export declare type VatLayout = "matrix" | "rows" | "rigid";
+
+/** Options of the table a bake makes. */
+export declare interface VatTableOptions {
+    /** How the table holds a bone. Unset is `"matrix"`: the bake does exactly what it does without the option. */
+    readonly layout?: VatLayout;
+}
 
 /** One mesh in a batched VAT bake, with optional per-mesh capture extras. */
 export declare interface VatBakeTarget extends VatBakeOptions {
@@ -17604,6 +17618,8 @@ declare interface VatData {
      *  (identical per-row layout to the live bone texture in skeleton/create-skeleton.ts). */
     readonly texture: GPUTexture;
     readonly frameCount: number;
+    /** How the texture's texels hold a bone: unset is the whole matrix, four texels (see {@link VatLayout}). */
+    readonly layout?: VatLayout;
     /** UBO consumed by the VAT vertex fragment: `params` vec4 = (fromRow, toRow, frameOffset, fps);
      *  `clock` vec4 .x = elapsed seconds. Advanced by the VAT manager (vat/vat-baker.ts). */
     readonly settingsBuffer: GPUBuffer;
