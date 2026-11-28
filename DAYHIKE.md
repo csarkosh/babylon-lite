@@ -23,7 +23,7 @@ needed, the sixth's what the game costs as it streams its world past a moving ca
 what the game's passes cost: a pass broken only on a frame that reads what lies behind a surface, a
 pass with its own word on what it draws, one part of a picture drawn in place; the eighth's what a
 load makes twice and what a mesh written in place costs a frame; the ninth's what a load holds the
-browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory.
+browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory; the eleventh's what a mesh's normals, colours and indices hold.
 
 Patches so far. Tag `v1.39.3-dayhike.1`:
 
@@ -411,6 +411,35 @@ matrix; `"rigid"` to within 1.2e-5 on elements up to 100 (float rounding). On Ca
 people, whose matrices carry a shear of a few parts in 100,000. In the game, with those three on `"rows"`
 and the rest on `"rigid"`, the animation textures fell from 51.9 to 34.1 MB on the medium tier at 1280x720,
 and the people drew within what two loads of the unchanged build differ by, still and walking.
+
+Tag `v1.39.3-dayhike.11`, counted on Cape Sorrow's town, 2.1 million vertices in 179 meshes made by `createMeshFromData`
+(position 12 bytes, normal 12, uv 8, colour 16, and 4-byte indices):
+
+- **A mesh can hold its normals and colours in smaller formats, and its indices in 16 bits: the trailing `formats` argument of
+  `createMeshFromData` (and `uploadMeshToGPU`).** `{ normalFormat: "snorm8x4" | "snorm16x4", colorFormat: "float16x4" }`, each stream
+  then given as the array that kind takes (an `Int8Array`, an `Int16Array`, a `Uint16Array` of half-float bits; four values a vertex).
+  The mesh's `_vbLayout` then holds an entry for each such stream (its tight stride, offset 0 and `_format`) and `_vbKey` says which
+  (`pk<normal>.<colour>`); `composeShader`, `applyMeshVertexBufferLayout`, the shader material's mesh layouts and its thin-instance
+  pipelines and the node pipeline use the entry's format where it has one (the shader text is not touched: WebGPU widens each to the
+  `vec3<f32>` and `vec4<f32>` the shader declares). A `Uint16Array` of indices makes a 16-bit index buffer (`indexFormat` is read from the
+  array's type). The 32-bit arrays are not kept; the smaller ones are kept as `_cpuPacked` for the device-loss rebuild, which uploads
+  them the way the mesh was made. A mesh made this way is refused, with a message that says why, by every writer and replacer of
+  geometry (`updateMeshPositions`, `updateMeshNormals`, `updateMeshColors`, `updateMeshUvs`, `updateMeshGeometry`,
+  `updateMeshGeometryCapacity`, `resizeMeshGeometry`, `resizeSharedMeshGeometry`, `setMeshDrawRange`), and its normal or colour cannot be
+  picked as vertex data. Unset, with 32-bit indices, a call is what it was.
+
+The eleventh tag's patch was proved on a stand-in device and on the game. Unset, the same call makes the same buffers, the same bytes
+and the same mesh and GPU records as the tenth tag's file (and with `{}` or `undefined`); the PBR template composed with no layout is
+the same result to the last field; a rebuild after a device loss records the same calls. Set, a mesh of 20 vertices has buffers of the
+sizes the formats say (normal 4 or 8 bytes a vertex, colour 8, indices 2), the layouts the formats and strides, the keys the formats,
+the mapped bytes are the given arrays' bytes, and the composed pipeline differs from the unformatted one only in the normal's and the
+colour's format and stride, never in the shader text. Every writer above throws the one message; a wrong format for a stream, an array
+of the wrong kind or length, and a colour format with no colours throw. In the game, a town of 2.1 million vertices on the medium tier at
+1280x720 with `snorm16x4` normals, `float16x4` colours and 16-bit indices where the batch has fewer than 65,536 vertices: the town's
+geometry buffers fell from 118.0 to 87.6 MB. On the high tier at noon and at dusk the pictures stand within what two loads of the tenth
+tag differ by at five of six views (the sixth, a lit shop front a few metres off, is 1.5 times it, in thin edges only), and the low tier
+differs from the tenth tag's by no more than two loads of it do. With `snorm8x4` normals the low tier's picture of wet ground moved by
+0.4 of a level on average (two loads of the tenth tag move 0.15 of one), which is why Cape Sorrow holds its normals in 16 bits.
 
 Not patched yet, known to be wanted: a mesh that joins a recorded task built with what the mesh has
 (an instance list, a colour a vertex) where the task builds it at once with the scene's last build
