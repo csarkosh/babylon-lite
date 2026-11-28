@@ -8644,7 +8644,22 @@ export declare function loadGaussianSplatStream(engine: EngineContext, metadataU
  * @param engine - The engine to upload GPU resources to.
  * @param source - A URL string, or the raw `ArrayBuffer`/`Blob` of a self-contained glTF/GLB asset.
  */
-export declare function loadGltf(engine: EngineContext, source: string | ArrayBuffer | Blob): Promise<AssetContainer>;
+export declare function loadGltf(engine: EngineContext, source: string | ArrayBuffer | Blob, options?: LoadGltfOptions): Promise<AssetContainer>;
+
+/** Options of {@link loadGltf} for the textures of a model. Unset, a load is as it was. */
+export declare interface LoadGltfOptions {
+    /** Largest side (texels) of a model's texture. A texture whose stored top level is larger is uploaded from the first
+     *  stored level that fits (a whole number of blocks): levels are skipped, never rescaled, and the texture reports the
+     *  size it has. Only a KTX2 (`KHR_texture_basisu`) image has stored levels: a texture with a single level or no level
+     *  that fits, a PNG or JPEG image and a composited occlusion-roughness-metal map are uploaded as they are. Zero or
+     *  unset: no cap. */
+    maxTextureSize?: number;
+    /** Give an image whose bytes, colour space and size cap equal those of one already uploaded on the device through this
+     *  option the same GPU texture, counted once a holder (`acquireTexture`/`releaseTexture`): it is destroyed when its last
+     *  holder lets go. Each holder gets its own `Texture2D` over it. Only a KTX2 (`KHR_texture_basisu`) image is shared,
+     *  and only where the page has `crypto.subtle`. */
+    shareTextures?: boolean;
+}
 
 /**
  * Loads a Radiance `.hdr` (RGBE) equirectangular panorama and builds GPU-ready IBL textures
