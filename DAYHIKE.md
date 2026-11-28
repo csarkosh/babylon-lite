@@ -23,7 +23,7 @@ needed, the sixth's what the game costs as it streams its world past a moving ca
 what the game's passes cost: a pass broken only on a frame that reads what lies behind a surface, a
 pass with its own word on what it draws, one part of a picture drawn in place; the eighth's what a
 load makes twice and what a mesh written in place costs a frame; the ninth's what a load holds the
-browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory; the eleventh's what a mesh's normals, colours and indices hold.
+browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory; the eleventh's what a mesh's normals, colours and indices hold; the twelfth's what a model's textures hold.
 
 Patches so far. Tag `v1.39.3-dayhike.1`:
 
@@ -428,6 +428,23 @@ Tag `v1.39.3-dayhike.11`, counted on Cape Sorrow's town, 2.1 million vertices in
   `updateMeshGeometryCapacity`, `resizeMeshGeometry`, `resizeSharedMeshGeometry`, `setMeshDrawRange`), and its normal or colour cannot be
   picked as vertex data. Unset, with 32-bit indices, a call is what it was.
 
+Tag `v1.39.3-dayhike.12`, counted on Cape Sorrow's models, whose textures are KTX2 files with every mip level stored, 102.5 MiB
+of them on its medium and high tiers and 84.0 on its low:
+
+- **A model's textures can be shared where they are the same image, and capped in size: the trailing `options` argument of
+  `loadGltf`** (`LoadGltfOptions`: `shareTextures`, `maxTextureSize`). Each load uploaded its own texture of every image, however
+  many models carried the same one. With `shareTextures`, a KTX2 image whose bytes (SHA-256, about 0.5 ms for 1 MB; no copy of the
+  bytes is kept), colour space and size cap equal those of an image already uploaded on the device through the option is given the
+  same GPU texture, counted once a holder (`acquireTexture`/`releaseTexture`, one holder a load of an image), destroyed when the
+  last holder lets go and not before. Each holder gets its own `Texture2D` over it, so a caller that keeps or lets go of its
+  textures by object, a set of them, lets go of what it holds and of nothing else. Loads begun together share too. With
+  `maxTextureSize`, an image whose stored top level is larger is uploaded from the first stored level that fits (a whole number of
+  blocks): levels are skipped and none is rescaled, and the texture reports the size it has. What takes neither: a PNG or JPEG
+  image (its levels are made when it is uploaded), a texture of one stored level or of levels that all exceed the cap (uploaded as
+  it is), and the composite of a separate occlusion and metallic-roughness map (uncompressed, made from two images). Both options
+  reach the plain and the interleaved loader, the worker decode and the variants loader, which all upload a KTX2 image in one
+  place. Unset, a load makes the same calls as it did.
+
 The eleventh tag's patch was proved on a stand-in device and on the game. Unset, the same call makes the same buffers, the same bytes
 and the same mesh and GPU records as the tenth tag's file (and with `{}` or `undefined`); the PBR template composed with no layout is
 the same result to the last field; a rebuild after a device loss records the same calls. Set, a mesh of 20 vertices has buffers of the
@@ -440,6 +457,18 @@ geometry buffers fell from 118.0 to 87.6 MB. On the high tier at noon and at dus
 tag differ by at five of six views (the sixth, a lit shop front a few metres off, is 1.5 times it, in thin edges only), and the low tier
 differs from the tenth tag's by no more than two loads of it do. With `snorm8x4` normals the low tier's picture of wet ground moved by
 0.4 of a level on average (two loads of the tenth tag move 0.15 of one), which is why Cape Sorrow holds its normals in 16 bits.
+
+The twelfth tag's patch was proved on a stand-in device and on the game. On a stand-in device that logs every call, with a fake
+KTX2 decoder and a minimal binary glTF, a load with no options, `undefined`, `{}` and both options off makes the same GPU calls as the
+eleventh tag's file. With `maxTextureSize: 512` a 1024 image of ten levels is uploaded as 512 with nine, the bytes written being the
+file's own levels 1 to 9; a 256 image, a single stored level, a cap equal to the top level and a cap no whole-block level fits are
+uploaded as they are. With `shareTextures` two loads of one file make one GPU texture, counted once a holder, which survives the
+first model's two lets-go and is destroyed once, with the last; four loads begun together make one; different bytes, one image in
+sRGB and in linear, a different cap, a load without the option and another device each make their own. SHA-256 of 1 MB took 0.45 ms
+in Node. In the game at 1280x720 (110 s after load) the model textures fell from 118.5 to 100.4 MB (277 to 223 textures) on the high
+tier, 110.5 to 92.3 MB (280 to 226) on the medium, and 92.0 to 35.4 MB (145 to 136) on the low, where the cap is 512. The high
+tier's pictures stand within what two loads differ by at the parked car, a street and the forest edge, and a person differs by the
+people's own movement between loads.
 
 Not patched yet, known to be wanted: a mesh that joins a recorded task built with what the mesh has
 (an instance list, a colour a vertex) where the task builds it at once with the scene's last build
