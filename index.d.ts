@@ -3381,9 +3381,29 @@ export declare function createMeshFromCsg(engine: EngineContext, solid: CsgSolid
  */
 export declare function createMeshFromCsg2(engine: EngineContext, solid: Csg2Solid, name?: string): Mesh;
 
+/** The formats a mesh's normal and colour streams may be held in, in place of `float32x3` and `float32x4`: a vertex then
+ *  takes 4 or 8 bytes of normal and 8 of colour where it took 12 and 16. WebGPU widens each to the `vec3<f32>` and
+ *  `vec4<f32>` a shader reads, so no shader text changes. */
+export interface MeshVertexFormats {
+    /** `snorm8x4` takes an `Int8Array` of four values a vertex (x, y, z, 0), each the component times 127; `snorm16x4`
+     *  takes an `Int16Array` of four a vertex, each the component times 32767. Worst angle error on a unit normal: 0.39 and
+     *  0.0015 degrees. */
+    readonly normalFormat?: "snorm8x4" | "snorm16x4";
+    /** `float16x4` takes a `Uint16Array` of four half-float bit patterns a vertex (r, g, b, a). */
+    readonly colorFormat?: "float16x4";
+}
+
 /** Create a Mesh from raw geometry data + GPU device.
- *  No material is assigned — the caller must set mesh.material before adding to scene. */
-export declare function createMeshFromData(engine: EngineContext, name: string, positions: Float32Array, normals: Float32Array, indices: Uint32Array, uvs?: Float32Array, uvs2?: Float32Array, tangents?: Float32Array, colors?: Float32Array): Mesh;
+ *  No material is assigned — the caller must set mesh.material before adding to scene.
+ *
+ *  `indices` as a `Uint16Array` makes a 16-bit index buffer (the vertex count must stay under 65,536). `formats` holds the
+ *  normals and/or the colours in the smaller formats of {@link MeshVertexFormats}: `normals` and `colors` are then the
+ *  arrays that kind takes, and the mesh carries a per-stream vertex layout. The 32-bit arrays are not kept; the smaller
+ *  ones are kept for a rebuild after a device loss, as the 32-bit ones are without `formats`. Such a mesh cannot be
+ *  written in place, resized or given a draw range (`updateMeshNormals`, `updateMeshGeometry`, `resizeMeshGeometry`,
+ *  `setMeshDrawRange` and the rest throw), and its normal or colour cannot be picked as vertex data. Without `formats` and
+ *  with a `Uint32Array` of indices a call is what it always was. */
+export declare function createMeshFromData(engine: EngineContext, name: string, positions: Float32Array, normals: Float32Array | Int8Array | Int16Array, indices: Uint32Array | Uint16Array, uvs?: Float32Array, uvs2?: Float32Array, tangents?: Float32Array, colors?: Float32Array | Uint16Array, formats?: MeshVertexFormats): Mesh;
 
 /** Create a mesh that draws straight from a GPU storage allocation. */
 export declare function createMeshFromStorageBuffer(engine: EngineContext, name: string, options: MeshFromStorageOptions): Mesh;
