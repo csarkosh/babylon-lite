@@ -492,3 +492,15 @@ a frame counted by the page's own frame (every `renderFrame` begins a count now,
 its own too); the blit of a format made the synchronous way by a caller that does not await
 (`createTexture2DFromPixels`, a cube's mips) and the transmission depth grab's pipeline made at a
 recording.
+
+On branch `worktree-clip-rate`, for a thirteenth tag (not tagged):
+
+- **A baked table's clips can each have a rate, and an instance can have its rows mixed: the `frameRate` and `rowMix` options of
+  `bakeVatMany`.** A table is sixty rows to a second of every clip and an instance stands on the nearest row, so a clip baked thinner moves in
+  steps. `frameRate(name)` is the rows for a second of that clip. `rowMix` gives the vertex stage a second way to read an instance, asked for by
+  the third float of its second clip: from 0 to 1 it is that clip's share and the rows are the nearest, as ever; `-1 - share` is the same share
+  with the rows of both clips mixed with the ones after them. With it on, a clip that has no share is not read, so an instance in one mixed clip
+  reads two rows, as every instance did before, and one on the nearest row reads one. The mesh-feature bit 28 carries it to the pipeline key.
+  Unset, the vertex stage's text and the picker's projection are the same strings as the twelfth tag's, in the twelve variants of bones, instances
+  and layouts compared. In Port Ashford's town it compiles with no error and the six people's tables are 2,222 rows where they were 3,896.
+  No frame has been timed.

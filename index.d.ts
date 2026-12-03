@@ -17602,6 +17602,8 @@ export declare interface VatBakeResult {
     readonly frameCount: number;
     /** Present when the table was made with a `layout` other than `"matrix"`: how its texels hold a bone (see {@link VatLayout}). */
     readonly layout?: VatLayout;
+    /** Present when the table was made with `rowMix` (see {@link VatTableOptions}). */
+    readonly rowMix?: boolean;
     /** Clip name → row range, for building the per-mesh/per-instance (fromRow,toRow,offset,fps) params. */
     readonly clips: Record<string, VatClip>;
     /** Present only when `captureBoneOrigins` was passed: bone index → the bone's posed origin per baked
@@ -17629,6 +17631,12 @@ export declare type VatLayout = "matrix" | "rows" | "rigid";
 export declare interface VatTableOptions {
     /** How the table holds a bone. Unset is `"matrix"`: the bake does exactly what it does without the option. */
     readonly layout?: VatLayout;
+    /** Rows baked for a second of the clip of this name; undefined for the clip's own rate (60). Read by `bakeVatMany` alone: a prepared payload is as it was made. */
+    readonly frameRate?: (clip: string) => number | undefined;
+    /** Lets an instance ask for its rows to be mixed with the ones after them, by the third float of its second clip (the share of that clip, w):
+     *  `w` from 0 to 1 reads the nearest row as ever, `-1 - w` is the same share with both clips' rows mixed. An instance that mixes gives an offset
+     *  with no half a frame in it. Unset, the shader is the one it has always been. */
+    readonly rowMix?: boolean;
 }
 
 /** One mesh in a batched VAT bake, with optional per-mesh capture extras. */
@@ -17655,6 +17663,8 @@ declare interface VatData {
     readonly frameCount: number;
     /** How the texture's texels hold a bone: unset is the whole matrix, four texels (see {@link VatLayout}). */
     readonly layout?: VatLayout;
+    /** Whether an instance may ask for its rows to be mixed (see {@link VatTableOptions}). */
+    readonly rowMix?: boolean;
     /** UBO consumed by the VAT vertex fragment: `params` vec4 = (fromRow, toRow, frameOffset, fps);
      *  `clock` vec4 .x = elapsed seconds. Advanced by the VAT manager (vat/vat-baker.ts). */
     readonly settingsBuffer: GPUBuffer;
