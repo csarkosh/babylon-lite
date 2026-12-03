@@ -493,7 +493,8 @@ its own too); the blit of a format made the synchronous way by a caller that doe
 (`createTexture2DFromPixels`, a cube's mips) and the transmission depth grab's pipeline made at a
 recording.
 
-On branch `worktree-clip-rate`, for a thirteenth tag (not tagged):
+Tag `v1.39.3-dayhike.13`, counted on Port Ashford's six people's models and proved in the game on a rented g4dn.xlarge (main against the
+game's branch, three runs each on the high and low tiers):
 
 - **A baked table's clips can each have a rate, and an instance can have its rows mixed: the `frameRate` and `rowMix` options of
   `bakeVatMany`.** A table is sixty rows to a second of every clip and an instance stands on the nearest row, so a clip baked thinner moves in
@@ -503,9 +504,12 @@ On branch `worktree-clip-rate`, for a thirteenth tag (not tagged):
   reads two rows, as every instance did before, and one on the nearest row reads one. The mesh-feature bit 28 carries it to the pipeline key.
   Unset, the vertex stage's text and the picker's projection are the same strings as the twelfth tag's, in the twelve variants of bones, instances
   and layouts compared. In Port Ashford's town it compiles with no error and the six people's tables are 2,222 rows where they were 3,896.
-  No frame has been timed.
+  On the rig the six tables' blocks of the page summed 1.65 s and became 1.06 s on the high tier (1.57 and 0.85 s on low), with the
+  frame times and the pipelines' count unchanged.
 - **A bake in steps, worked out once for the meshes that share a skin: `bakeVatSteps`.** `bakeVatMany` evaluates every row in one go, works the
   bone matrices out for each mesh of a model though the primitives of one node and skin have the same, and compares the copies. The generator
   yields after each row, so its caller paces it, works out one of the meshes that share `jointNodes`, `inverseBindMatrices` and `invMeshWorld`
   (the same objects, as the glTF loader makes them), and encodes as it goes. `_tickCpu` takes the skeletons to work out for it. `bakeVatMany` is
   as it was. In Port Ashford the six people's tables are the same bytes by both (hashes of what `writeTexture` is given).
+  With the game baking 4 ms a frame, the worst frame while its people arrive fell from 289 to 361 ms to 67 to 186 ms on the
+  high tier (269 to 460 to 47 to 53 ms on low), and the last of them landed 2 to 6 s later on high and no later on low.
