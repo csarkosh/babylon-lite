@@ -504,3 +504,8 @@ On branch `worktree-clip-rate`, for a thirteenth tag (not tagged):
   Unset, the vertex stage's text and the picker's projection are the same strings as the twelfth tag's, in the twelve variants of bones, instances
   and layouts compared. In Port Ashford's town it compiles with no error and the six people's tables are 2,222 rows where they were 3,896.
   No frame has been timed.
+- **A bake in steps, worked out once for the meshes that share a skin: `bakeVatSteps`.** `bakeVatMany` evaluates every row in one go, works the
+  bone matrices out for each mesh of a model though the primitives of one node and skin have the same, and compares the copies. The generator
+  yields after each row, so its caller paces it, works out one of the meshes that share `jointNodes`, `inverseBindMatrices` and `invMeshWorld`
+  (the same objects, as the glTF loader makes them), and encodes as it goes. `_tickCpu` takes the skeletons to work out for it. `bakeVatMany` is
+  as it was. In Port Ashford the six people's tables are the same bytes by both (hashes of what `writeTexture` is given).

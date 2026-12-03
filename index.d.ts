@@ -1280,6 +1280,10 @@ export declare function bakeVat(engine: EngineContext, mesh: Mesh, groups: Anima
  */
 export declare function bakeVatMany(engine: EngineContext, targets: readonly VatBakeTarget[], groups: readonly AnimationGroup[], opts?: VatTableOptions): VatBakeResult[];
 
+/** `bakeVatMany` in steps the caller paces: a generator that yields after each row and returns the same results. Meshes of one node and skin
+ *  have their matrices worked out once. No capture options. */
+export declare function bakeVatSteps(engine: EngineContext, targets: readonly VatBakeTarget[], groups: readonly AnimationGroup[], opts?: VatTableOptions): Generator<number, VatBakeResult[], void>;
+
 /** A {@link FreeCamera} with an explicit, mutable world-space up vector. */
 export declare interface BankedFreeCamera extends FreeCamera {
     /** World-space up vector used to build the look-at basis. Mutate it to roll the camera.
