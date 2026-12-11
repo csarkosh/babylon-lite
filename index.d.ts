@@ -5474,6 +5474,12 @@ export declare function enableAsyncPbrPipelines(): void;
  *  asked for as draw lists are built. */
 export declare function whenPbrPipelinesIdle(): Promise<void>;
 
+/** Hold the page's PBR pipeline cache though no scene holds it, while a device is kept for another engine
+ *  (`disposeEngine(engine, { keepDevice: true })`): the cache is cleared when the last scene that drew with PBR is let
+ *  go, so without a hold the next engine on the device makes every pipeline again. Returns the function that lets go;
+ *  the cache is cleared then if no scene holds it. Letting go twice is harmless. A different device still clears it. */
+export declare function keepPbrPipelineCache(): () => void;
+
 /** dayhike: make a forward pass's ShaderMaterial render pipelines off the main thread, as
  *  `enableAsyncPbrPipelines` makes the PBR ones: a mesh whose pipeline is compiling is left out of a task
  *  that may wait and joins it on the frame after the pipeline is ready, whenever its material joined the
