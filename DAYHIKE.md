@@ -541,5 +541,6 @@ held; and a page that lets go while a scene holds the cache leaves it.
 
 Not patched, considered: skipping `uploadMeshes`'s wait for the two mip-blit pipelines when every image of a file is KTX2. On a kept
 device the pipelines are made already and the wait is a resolved promise; on a fresh device it would save the two compiles before a model's
-first upload, but a composite occlusion-metal-roughness map is made from two images and uploaded with generated levels, which the check
-would have to see through.
+first upload, but a material's factor textures (a colour or a roughness and metal with no image) and a composite of a separate occlusion
+and metal-roughness map are uploaded through the path that makes levels with those pipelines, so "every image is KTX2" does not say a
+file never needs them.
