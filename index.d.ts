@@ -9,8 +9,7 @@ export declare interface AccessibilityNode {
     readonly children: readonly AccessibilityNode[];
     hidden: boolean;
     disabled: boolean;
-    target?: object;
-}
+    target?: object;}
 
 /** Options used to register or update one logical object. */
 export declare interface AccessibilityNodeOptions {
@@ -21,8 +20,7 @@ export declare interface AccessibilityNodeOptions {
     hidden?: boolean;
     disabled?: boolean;
     /** Application object represented by this node. Accessibility never disposes it. */
-    target?: object;
-}
+    target?: object;}
 
 /** Declarative descriptions, roles, and ARIA attributes for a scene object. */
 export declare interface AccessibilityTag {
@@ -39,8 +37,7 @@ export declare interface AccessibilityTag {
 /** Logical hierarchy independent of a DOM renderer. */
 export declare interface AccessibilityTree {
     readonly roots: readonly AccessibilityNode[];
-    readonly disposed: boolean;
-}
+    readonly disposed: boolean;}
 
 /** ACES Fitted tone mapping (Babylon.js `TONEMAPPING_ACES`). */
 export declare const AcesToneMapping: ToneMapping;
@@ -388,24 +385,21 @@ export declare interface AnimationClip {
     readonly channels: readonly AnimationChannel[];
     readonly samplers: readonly AnimationSampler[];
     /** Total playback duration in seconds. */
-    readonly duration: number;
-    /** Frame rate used by AnimationGroup goToFrame(); defaults to 60. */
+    readonly duration: number;    /** Frame rate used by AnimationGroup goToFrame(); defaults to 60. */
     readonly frameRate?: number;
 }
 
 /** Drives playback of a skeletal/morph animation clip, advancing time and uploading bone matrices each tick. */
 export declare interface AnimationController {
     /** Advance animation by deltaMs and update bone textures. */
-    tick(deltaMs: number, engine?: EngineContext): void;
-    /** Current playback time in seconds. */
+    tick(deltaMs: number, engine?: EngineContext): void;    /** Current playback time in seconds. */
     time: number;
     /** True if playing. */
     playing: boolean;
     /** Playback speed multiplier (default 1). */
     speedRatio: number;
     /** Whether animation loops (default true). */
-    loop: boolean;
-}
+    loop: boolean;}
 
 /** A segment-local animation progress transform. */
 export declare type AnimationEasing = (gradient: number) => number;
@@ -421,8 +415,7 @@ export declare interface AnimationGroup {
     /** True if currently playing. */
     isPlaying: boolean;
     /** Current playback time in seconds. */
-    currentTime: number;
-    /** Lightweight list of targets affected by this group. */
+    currentTime: number;    /** Lightweight list of targets affected by this group. */
     readonly targetedAnimations: readonly TargetedAnimation[];
     /** User metadata bag. */
     metadata?: LiteMetadata;
@@ -437,8 +430,7 @@ export declare interface AnimationGroup {
      *  bone name. See {@link createAnimationGroupMask}. To update an active mask, change
      *  its `mode`/`disabled`, replace its `names` array, or reassign `group.mask`;
      *  in-place same-length edits of `names` are not picked up. */
-    mask?: AnimationGroupMask;
-}
+    mask?: AnimationGroupMask;}
 
 /**
  * Filter applied to an {@link AnimationGroup} (via `group.mask`) that restricts which
@@ -503,8 +495,7 @@ export declare interface AnimationManager {
     running: boolean;
     readonly engine?: EngineContext;
     /** Called after each autonomous tick with the step (in ms) that was applied. */
-    readonly onUpdate?: (deltaMs: number) => void;
-}
+    readonly onUpdate?: (deltaMs: number) => void;}
 
 /** Options for {@link createAnimationManager}. */
 export declare interface AnimationManagerOptions {
@@ -525,9 +516,7 @@ declare interface AnimationSampler {
 }
 
 /** A unit of per-frame animation work owned by an {@link AnimationManager}. */
-export declare interface AnimationTask {
-    active: boolean;
-}
+export declare interface AnimationTask {    active: boolean;}
 
 /** Handler that drives all tasks of a given category in one pass; returns true if it handled that category this tick. */
 export declare type AnimationTaskCategoryHandler = (manager: AnimationManager, deltaMs: number) => boolean;
@@ -658,8 +647,7 @@ export declare interface ArcRotateCamera extends Camera, IWorldMatrixProvider, I
     lowerBetaLimit?: number;
     upperBetaLimit?: number;
     lowerRadiusLimit?: number;
-    upperRadiusLimit?: number;
-    parent: IWorldMatrixProvider | null;
+    upperRadiusLimit?: number;    parent: IWorldMatrixProvider | null;
     readonly worldMatrix: Mat4;
     readonly worldMatrixVersion: number;
 }
@@ -799,8 +787,7 @@ export declare interface AssetContainer {
      *  binds and runs them via the scene's frame loop. */
     flowGraphs?: LoadedFlowGraph[];
     /** Resolves after `addToScene()` has instantiated all loaded flow graphs. */
-    flowGraphRuntimes?: Promise<readonly FgRuntime[]>;
-}
+    flowGraphRuntimes?: Promise<readonly FgRuntime[]>;}
 
 /** Bind the gizmo to a node — the gizmo follows the node's world translation
  *  and applies drag deltas to its `position`. */
@@ -1057,8 +1044,7 @@ export declare interface AudioAnalyzerOptions {
 /** A generic mixer bus. Pure state — drive it with the bus functions. */
 export declare interface AudioBus {
     /** Bus name. */
-    readonly name: string;
-}
+    readonly name: string;}
 
 /** Options for {@link createAudioBusAsync}. */
 export declare interface AudioBusOptions {
@@ -1088,14 +1074,12 @@ export declare interface AudioEngine {
     /** Fires whenever {@link state} changes. */
     readonly onStateChanged: AudioSignal<AudioEngineState>;
     /** Fires on every qualifying user gesture (click), not just the first. */
-    readonly onUserGesture: AudioSignal<void>;
-}
+    readonly onUserGesture: AudioSignal<void>;}
 
 /** Pure-state handle for a MediaStream carrying the audio engine's final master mix. */
 export declare interface AudioEngineMediaStream {
     /** One live audio track containing the post-master engine output. */
-    readonly stream: MediaStream;
-}
+    readonly stream: MediaStream;}
 
 /** Options for {@link createAudioEngineAsync}. */
 export declare interface AudioEngineOptions {
@@ -1130,8 +1114,7 @@ export declare type AudioGraphHost = StaticSound | StreamingSound | AudioBus | A
  */
 export declare interface AudioInputSource {
     /** The source name. */
-    readonly name: string;
-}
+    readonly name: string;}
 
 /**
  * Audio parameter ramping — faithful port of Babylon.js AudioV2
@@ -1164,8 +1147,7 @@ export declare interface AudioSignal<T> {
 /** Visualizer state. Pure state — driven by the visualizer functions. */
 export declare interface AudioVisualizer {
     /** The canvas being drawn to. */
-    readonly canvas: HTMLCanvasElement;
-}
+    readonly canvas: HTMLCanvasElement;}
 
 /** What to draw in the visualizer. */
 export declare type AudioVisualizerMode = "bars" | "waveform" | "both";
@@ -1203,8 +1185,7 @@ export declare interface AxisDragGizmo {
     useLocalCoordinates: boolean;
     /** Material triplet (colored / hover / disabled).  Hover state is updated
      *  automatically during pointer-down on the collider. */
-    readonly materials: GizmoMaterialSet;
-}
+    readonly materials: GizmoMaterialSet;}
 
 /** Options for building a single-axis position drag gizmo. */
 export declare interface AxisDragGizmoOptions {
@@ -1231,8 +1212,7 @@ export declare interface AxisScaleGizmo {
     attachedNode: SceneNode | null;
     /** Local-coord mode: drag axis rotates with the attached node. */
     useLocalCoordinates: boolean;
-    readonly materials: GizmoMaterialSet;
-}
+    readonly materials: GizmoMaterialSet;}
 
 /** Options for building a single-axis or uniform scale gizmo handle. */
 export declare interface AxisScaleGizmoOptions {
@@ -1343,8 +1323,7 @@ export declare const billboardBlendCutout: BillboardBlendDescriptor;
  * `createFacingBillboardSystem` / `createAxisLockedBillboardSystem` via `{ blendMode }`. The
  * fields are internal plumbing; treat the value as opaque.
  */
-export declare interface BillboardBlendDescriptor {
-}
+export declare interface BillboardBlendDescriptor {}
 
 /**
  * Blend mode for a billboard sprite system — a pure-data descriptor value. Import one of
@@ -1358,8 +1337,7 @@ export declare type BillboardBlendMode = BillboardBlendDescriptor;
 export declare const billboardBlendPremultiplied: BillboardBlendDescriptor;
 
 /** Opaque custom-shader descriptor produced by {@link createBillboardCustomShader}. */
-export declare interface BillboardCustomShader {
-}
+export declare interface BillboardCustomShader {}
 
 /** Options for {@link createBillboardCustomShader}. */
 export declare interface BillboardCustomShaderOptions {
@@ -1391,8 +1369,7 @@ export declare interface BillboardPickInfo {
 }
 
 /** Stable identity for a single billboard sprite that survives swap-remove reindexing. */
-export declare interface BillboardSpriteHandle {
-    readonly system: BillboardSpriteSystem;
+export declare interface BillboardSpriteHandle {    readonly system: BillboardSpriteSystem;
     readonly id: number;
 }
 
@@ -1409,8 +1386,7 @@ export declare interface BillboardSpriteInit {
     visible?: boolean;
 }
 
-export declare interface BillboardSpriteSystem<TOrientation extends BillboardOrientation = BillboardOrientation> {
-    readonly atlas: SpriteAtlas;
+export declare interface BillboardSpriteSystem<TOrientation extends BillboardOrientation = BillboardOrientation> {    readonly atlas: SpriteAtlas;
     readonly blendMode: BillboardBlendMode;
     alphaCutoff: number;
     opacity: number;
@@ -1420,8 +1396,7 @@ export declare interface BillboardSpriteSystem<TOrientation extends BillboardOri
     /** How the system's quads orient toward the camera; fixed by the factory that created the system. */
     readonly orientation: TOrientation;
     /** Normalized world lock axis for axis-locked systems; `[0, 0, 0]` for facing systems. */
-    readonly axis: readonly [number, number, number];
-    /**
+    readonly axis: readonly [number, number, number];    /**
      * Per-system custom-shader params (`fx.params`); set via `setBillboardShaderParams`.
      * **Absent** on plain systems (only allocated for custom-shader systems, or lazily by the setter).
      */
@@ -1440,8 +1415,7 @@ export declare interface BillboardSpriteSystemOptions {
     customShader?: BillboardCustomShader;
 }
 
-declare interface BindingDecl {
-}
+declare interface BindingDecl {}
 
 /** A post-process task that desaturates the image toward grayscale by `degree`. */
 export declare interface BlackAndWhitePostProcessTask extends PostProcessTask {
@@ -1509,8 +1483,7 @@ export declare interface Bone {
     /** Bone (joint node) name from the glTF, or `bone_<index>` when unnamed. */
     readonly name: string;
     /** Nearest ancestor joint in the same skin, or null for a root joint. */
-    readonly parent: Bone | null;
-}
+    readonly parent: Bone | null;}
 
 /** Bounce ease-in. */
 export declare function bounceEase(gradient: number, bounces?: number, bounciness?: number): number;
@@ -1523,8 +1496,7 @@ export declare interface BoundingBoxGizmo {
     /** Fires when any drag (scale / rotate / translate) updates the attached node. */
     readonly onChanged: GizmoObservable<void>;
     /** Material used to render all gizmo geometry. */
-    readonly material: StandardMaterialProps;
-}
+    readonly material: StandardMaterialProps;}
 
 /** Options for the interactive bounding-box gizmo. */
 export declare interface BoundingBoxGizmoOptions {
@@ -1600,8 +1572,7 @@ export declare interface BuildNodeParticleOptions {
     /** Emitter world matrix (translation + rotation + scale). Takes precedence over {@link BuildNodeParticleOptions.emitter}. */
     emitterWorldMatrix?: Mat4;
     /** Base URL used to resolve relative texture URLs in the graph (mirrors BJS texture-base resolution). */
-    textureBaseUrl?: string;
-}
+    textureBaseUrl?: string;}
 
 /** Build data-oriented particle systems from a parsed graph. */
 export declare function buildNodeParticleSet(engine: EngineContext, scene: SceneContext, graph: ParticleGraph, options?: BuildNodeParticleOptions): Promise<NodeParticleSet>;
@@ -1652,8 +1623,7 @@ export declare interface Camera {
     viewport?: NormalizedViewport;
     children: SceneNode[];
     readonly worldMatrix: Mat4;
-    readonly worldMatrixVersion: number;
-    /** Live orthographic view-volume extents, installed by `enableOrthographicCamera`
+    readonly worldMatrixVersion: number;    /** Live orthographic view-volume extents, installed by `enableOrthographicCamera`
      *  and mutable/animatable thereafter. Null or undefined means the camera projects
      *  perspectively through `fov`. */
     ortho?: OrthographicBounds | null;
@@ -1670,8 +1640,7 @@ export declare interface CameraGizmo {
      *  that mutated `frustumMaterial` against the older variant. */
     readonly frustumMaterial: StandardMaterialProps;
     /** Currently attached camera — set via `attachCameraGizmoToCamera`. */
-    attachedCamera: Camera | null;
-}
+    attachedCamera: Camera | null;}
 
 /** Options for the display-only camera gizmo. */
 export declare interface CameraGizmoOptions {
@@ -2034,8 +2003,7 @@ export declare interface ClusteredLightContainer {
     /** Number of cluster tiles across the screen vertically. */
     verticalTiles: number;
     /** Number of depth slices used to bin lights along view-space Z. */
-    zSlices: number;
-}
+    zSlices: number;}
 
 /** Options for {@link createClusteredLightContainer}. */
 export declare interface ClusteredLightContainerOptions {
@@ -2140,8 +2108,7 @@ export declare interface ComputeBindingDecl {
     readonly [computeBindingDeclBrand]: true;
     readonly name: string;
     readonly group: number;
-    readonly binding: number;
-}
+    readonly binding: number;}
 
 declare const computeBindingDeclBrand: unique symbol;
 
@@ -2151,8 +2118,7 @@ export declare type ComputeBindingResources = Readonly<Record<string, unknown>>;
 /** Immutable reusable resources for one compute program. */
 export declare interface ComputeBindingSet {
     readonly [computeBindingSetBrand]: true;
-    readonly shader: ComputeShader;
-}
+    readonly shader: ComputeShader;}
 
 declare const computeBindingSetBrand: unique symbol;
 
@@ -2200,8 +2166,7 @@ export declare interface ComputeDispatch {
     readonly [computeDispatchBrand]: true;
     readonly shader: ComputeShader;
     readonly bindings: ComputeBindingSet;
-    enabled: boolean;
-}
+    enabled: boolean;}
 
 declare const computeDispatchBrand: unique symbol;
 
@@ -2274,8 +2239,7 @@ export declare interface ComputeOneShot {
     readonly [computeOneShotBrand]: true;
     readonly task: ComputeTask;
     /** Promise for the currently armed execution. */
-    completion: Promise<void>;
-}
+    completion: Promise<void>;}
 
 declare const computeOneShotBrand: unique symbol;
 
@@ -2288,8 +2252,7 @@ export declare type ComputePipelineConstants = Readonly<Record<string, number>>;
 /** Prepared override-constant variant of a compute shader. */
 export declare interface ComputePipelineVariant {
     readonly shader: ComputeShader;
-    readonly constants: ComputePipelineConstants;
-}
+    readonly constants: ComputePipelineConstants;}
 
 /**
  * Pure geometry for the laser + cursor given a ray and a hit distance. Separated
@@ -2308,8 +2271,7 @@ export declare function computeProceduralSkySunColor(options: ProceduralSkyEnvir
 /** Opaque compute sampler with known device ownership and binding type. */
 export declare interface ComputeSampler {
     readonly [computeSamplerBrand]: true;
-    readonly type: ComputeSamplerType;
-}
+    readonly type: ComputeSamplerType;}
 
 /** Declare a sampler binding and opt into sampler support. */
 export declare function computeSamplerBinding(name: string, options: ComputeSamplerBindingOptions): ComputeBindingDecl;
@@ -2329,8 +2291,7 @@ export declare type ComputeSamplerType = "filtering" | "non-filtering" | "compar
 /** Immutable compute program and its device-relative pipeline variants. */
 export declare interface ComputeShader {
     readonly [computeShaderBrand]: true;
-    readonly name: string;
-}
+    readonly name: string;}
 
 declare const computeShaderBrand: unique symbol;
 
@@ -2370,8 +2331,7 @@ export declare interface ComputeStorageTexture {
     readonly accesses: readonly GPUStorageTextureAccess[];
     readonly sampledTexture: Texture2D | null;
     readonly computeTexture: ComputeTextureResource | null;
-    readonly computeSampler: ComputeSampler | null;
-}
+    readonly computeSampler: ComputeSampler | null;}
 
 /** Compact write-only, sampled 2D storage texture. */
 export declare interface ComputeStorageTexture2D extends ComputeStorageTexture {
@@ -2441,8 +2401,7 @@ export declare type ComputeStorageTextureViewDimension = "1d" | "2d" | "2d-array
 export declare interface ComputeTask extends Task {
     readonly dispatches: readonly ComputeDispatch[];
     /** Runtime execution gate used by reusable and one-shot compute scheduling. */
-    executionEnabled: boolean;
-}
+    executionEnabled: boolean;}
 
 /** Declare a sampled 2D texture binding and opt into texture support. */
 export declare function computeTextureBinding(name: string, options: ComputeTextureBindingOptions): ComputeBindingDecl;
@@ -2461,8 +2420,7 @@ export declare interface ComputeTextureResource {
     readonly texture: Texture2D;
     readonly sampleType: ComputeTextureSampleType;
     readonly multisampled: boolean;
-    readonly viewDimension: GPUTextureViewDimension;
-}
+    readonly viewDimension: GPUTextureViewDimension;}
 
 declare const computeTextureResourceBrand: unique symbol;
 
@@ -2494,8 +2452,7 @@ export declare interface ComputeUniformArena {
     readonly buffer: UniformBuffer;
     readonly slotByteLength: number;
     readonly slotStride: number;
-    readonly slotCount: number;
-}
+    readonly slotCount: number;}
 
 /** Declare a uniform-buffer binding and opt the shader into uniform-buffer support. */
 export declare function computeUniformBufferBinding(name: string, options: ComputeUniformBufferBindingOptions): ComputeBindingDecl;
@@ -2520,8 +2477,7 @@ export declare interface ComputeUniformField {
 /** Precomputed WGSL uniform-address-space layout. */
 export declare interface ComputeUniformLayout {
     readonly [computeUniformLayoutBrand]: true;
-    readonly byteLength: number;
-}
+    readonly byteLength: number;}
 
 declare const computeUniformLayoutBrand: unique symbol;
 
@@ -2542,8 +2498,7 @@ export declare interface ComputeUniformWriter {
     readonly [computeUniformWriterBrand]: true;
     readonly arena: ComputeUniformArena;
     readonly slot: number;
-    readonly layout: ComputeUniformLayout;
-}
+    readonly layout: ComputeUniformLayout;}
 
 declare const computeUniformWriterBrand: unique symbol;
 
@@ -4424,8 +4379,7 @@ export declare function csg2Intersect(a: Csg2Solid, b: Csg2Solid): Csg2Solid;
 
 /** A manifold-3d backed CSG solid for high-precision boolean mesh operations. */
 export declare interface Csg2Solid {
-    readonly [csg2SolidBrand]: true;
-}
+    readonly [csg2SolidBrand]: true;}
 
 declare const csg2SolidBrand: unique symbol;
 
@@ -4440,8 +4394,7 @@ export declare function csgIntersect(a: CsgSolid, b: CsgSolid): CsgSolid;
 
 /** An immutable BSP-based CSG solid (set of polygons) for boolean mesh operations. */
 export declare interface CsgSolid {
-    readonly [csgSolidBrand]: true;
-}
+    readonly [csgSolidBrand]: true;}
 
 declare const csgSolidBrand: unique symbol;
 
@@ -4535,8 +4488,7 @@ export declare interface CsmRefitGate<M extends CsmRefitCaster> {
      *  requeued for a material change, keeps its class); it is kept for external users of the gate. */
     markDynamic(caster: M): void;
     /** Current classification, for callers that build task membership from a carried gate. */
-    isDynamic(caster: M): boolean;
-    /** One walk over the synced casters: computes the static/dynamic version sums, promotes
+    isDynamic(caster: M): boolean;    /** One walk over the synced casters: computes the static/dynamic version sums, promotes
      *  churning static casters (via `onPromote`, immediately), counts quiet frames, and decides
      *  refit/overlay. Pending demotions are applied (via `onDemote`) only inside a refit; they
      *  ride refits caused by something else, except that in a world with no other refit cause
@@ -4591,8 +4543,7 @@ export declare interface CsmStaticCacheOptions {
  *  at bind-group creation (a `2d` view bound to a `texture_cube` binding). */
 export declare interface CubeTexture {
     /** Opaque nominal brand. */
-    readonly [cubeTextureBrand]: true;
-}
+    readonly [cubeTextureBrand]: true;}
 
 declare const cubeTextureBrand: unique symbol;
 
@@ -4753,8 +4704,7 @@ export declare interface DefaultTextData extends TextData {
     /** Pixel-space width of the laid-out run (max line width). */
     readonly width: number;
     /** Pixel-space height of the laid-out run (lines × line-height). */
-    readonly height: number;
-}
+    readonly height: number;}
 
 declare const defaultTextDataBrand: unique symbol;
 
@@ -4879,8 +4829,7 @@ export declare function detachSpatialTarget(target: AudioGraphHost | AudioEngine
  *  A context backs at most one engine, which takes ownership and destroys it on disposal. */
 export declare interface DeviceContext {
     /** Opaque nominal brand; contexts must be created by createDevice. */
-    readonly [deviceContextBrand]: true;
-}
+    readonly [deviceContextBrand]: true;}
 
 declare const deviceContextBrand: unique symbol;
 
@@ -5293,14 +5242,12 @@ export declare interface DrawBinding {
      *  Per-mesh state (e.g. world matrix) shared across bindings should be
      *  version-guarded to avoid redundant writes. Render task transparent sorting
      *  runs after these updates, so renderables may refresh `_worldCenter` here. */
-    update?(context: DrawUpdateContext): void;
-}
+    update?(context: DrawUpdateContext): void;}
 
 /** Dynamic per-pass data available before a binding draws. */
 export declare interface DrawUpdateContext {
     readonly targetWidth: number;
-    readonly targetHeight: number;
-}
+    readonly targetHeight: number;}
 
 /**
  * A {@link Texture2D} created by {@link createDynamicTexture}: allocated blank
@@ -5405,8 +5352,7 @@ export declare interface EffectRenderTask extends Task {
     /** Optional draw region, normalized to the target (origin bottom-left, like a camera viewport). When set, the
      *  fullscreen pass only rasterizes this rectangle (a scissor; the target is still cleared whole when `clear` is on);
      *  an empty rectangle draws nothing. `null`/absent draws the whole target. Plain data: update it any frame. */
-    scissor?: NormalizedViewport | null;
-}
+    scissor?: NormalizedViewport | null;}
 
 /** Configuration for `createEffectRenderTask`: the effect to draw, its render target, and optional clear state. */
 export declare interface EffectRenderTaskConfig {
@@ -6099,15 +6045,13 @@ export declare interface EngineContext extends SurfaceContext {
      *  the engine itself (the primary surface) — the tuple type guarantees at least
      *  one entry so `engine.surfaces[0]` is always defined. Use
      *  `createSurface(engine, canvas, ...)` to append more. */
-    readonly surfaces: readonly [SurfaceContext, ...SurfaceContext[]];
-    /** Number of GPU draw calls in the latest {@link renderFrame} call, summed across its selected surfaces. */
+    readonly surfaces: readonly [SurfaceContext, ...SurfaceContext[]];    /** Number of GPU draw calls in the latest {@link renderFrame} call, summed across its selected surfaces. */
     drawCallCount: number;
     /** Instrumented GPU interval for the last measured frame, in milliseconds — from the beginning of
      *  the opening marker dispatch through the end of the closing marker dispatch, including every command
      *  recorded for the frame and the two marker dispatches themselves. It is 0 until the first measured
      *  frame and while timing is disabled. Readback is asynchronous and does not stall rendering. */
-    gpuFrameTimeMs: number;
-    /**
+    gpuFrameTimeMs: number;    /**
      * When true, world matrices are computed using Float64 intermediate precision
      * and downcast to Float32 at GPU upload time. Defaults to false.
      */
@@ -6122,8 +6066,7 @@ export declare interface EngineContext extends SurfaceContext {
      * dynamically imported during `createEngine` only when this flag is true,
      * so non-LWR engines never pull the module into their bundle.
      */
-    useFloatingOrigin: boolean;
-}
+    useFloatingOrigin: boolean;}
 
 /** Receives the loss of the engine's device. `info.reason` is `"destroyed"` after `disposeEngine` (or a forced test loss). */
 export declare type EngineDeviceLostCallback = (info: GPUDeviceLostInfo) => void;
@@ -6570,8 +6513,7 @@ export declare interface FgContext {
     /** Async task records, ticked each frame (deduped; carry cancel tokens). */
     readonly pending: FgPendingTask[];
     /** glTF graphs are right-handed; drives Z/handedness coercion on read. */
-    readonly rightHanded: boolean;
-}
+    readonly rightHanded: boolean;}
 
 /** A data input/output port — plain data. */
 export declare interface FgDataSocket {
@@ -6601,12 +6543,10 @@ export declare interface FgEnv {
     /** Scene-owned capabilities blocks may invoke without a scene reference. */
     readonly caps: FgCapabilities;
     /** Event bus the scene driver feeds (shared across graphs in a scene). */
-    readonly events: FgEventBus;
-}
+    readonly events: FgEventBus;}
 
 /** Pure-data event bus. Channel name → ordered list of handlers. */
-export declare interface FgEventBus {
-}
+export declare interface FgEventBus {}
 
 export declare type FgEventHandler = (payload: FgEventPayload) => void;
 
@@ -6649,21 +6589,18 @@ export declare function fgInt(n: number): FgInteger;
 
 /** A tagged 32-bit integer value. glTF `int` maps to this. */
 export declare interface FgInteger {
-    readonly value: number;
-}
+    readonly value: number;}
 
 /** A 2x2 matrix (glTF `float2x2`), column-major, 4 elements. */
 export declare interface FgMatrix2D {
-    readonly m: Float32Array;
-}
+    readonly m: Float32Array;}
 
 /** Construct an `FgMatrix2D` from 4 column-major elements (defaults to identity). */
 export declare function fgMatrix2D(elements?: ArrayLike<number>): FgMatrix2D;
 
 /** A 3x3 matrix (glTF `float3x3`), column-major, 9 elements. */
 export declare interface FgMatrix3D {
-    readonly m: Float32Array;
-}
+    readonly m: Float32Array;}
 
 /** Construct an `FgMatrix3D` from 9 column-major elements (defaults to identity). */
 export declare function fgMatrix3D(elements?: ArrayLike<number>): FgMatrix3D;
@@ -6708,8 +6645,7 @@ export declare interface FgRuntime {
     readonly graph: FgGraph;
     readonly context: FgContext;
     readonly env: FgEnv;
-    started: boolean;
-}
+    started: boolean;}
 
 /** A control-flow (signal) port — plain data. Push model. */
 export declare interface FgSignalSocket {
@@ -6763,8 +6699,7 @@ export declare interface FgWiring {
     animations?: readonly AnimationGroup[];
     caps?: FgCapabilities;
     /** Shared scene/coordinator bus. A fresh one is created if omitted. */
-    events?: FgEventBus;
-    /** Pre-supplied defs by type — bypasses the dynamic-import registry. Used by
+    events?: FgEventBus;    /** Pre-supplied defs by type — bypasses the dynamic-import registry. Used by
      *  tests (hand-built defs) and to override/extend the registry. */
     defs?: Record<string, FgBlockDef>;
 }
@@ -6838,16 +6773,14 @@ export declare interface FogConfig {
 
 /** Opaque handle for a loaded TrueType/OpenType font used by the default text layout and glyph extraction helpers. */
 export declare interface Font {
-    readonly [fontBrand]: true;
-}
+    readonly [fontBrand]: true;}
 
 declare const fontBrand: unique symbol;
 
 export declare function forceWebGpuDeviceLossForTesting(engine: EngineContext): void;
 
 /** The frame graph — an ordered list of tasks. */
-export declare interface FrameGraph {
-    /** Build (or rebuild) every task in execute order. */
+export declare interface FrameGraph {    /** Build (or rebuild) every task in execute order. */
     build(): void;
     /** Execute every task's recorded passes. Returns total draw calls. */
     execute(): number;
@@ -6901,8 +6834,7 @@ export declare interface FreeCamera extends Camera, IWorldMatrixProvider, IParen
     inertia: number;
     parent: IWorldMatrixProvider | null;
     readonly worldMatrix: Mat4;
-    readonly worldMatrixVersion: number;
-}
+    readonly worldMatrixVersion: number;}
 
 /** Keyboard customization for {@link attachConfigurableFreeControl}. */
 export declare interface FreeCameraControlOptions {
@@ -6960,8 +6892,7 @@ export declare interface GaussianPointSplatting {
     maxAccumFrames: number;
     /** Experimental: reproject accumulated samples when the camera or target moves instead of restarting, so noise is confined to disocclusions. */
     temporalReprojection: boolean;
-    readonly progress: GaussianPointSplattingProgress | null;
-}
+    readonly progress: GaussianPointSplattingProgress | null;}
 
 /** Initial mutable options; changing the returned handle takes effect on the next frame. */
 export declare type GaussianPointSplattingOptions = Partial<Pick<GaussianPointSplatting, "colorRenderMode" | "depthRenderMode" | "depthVisualization" | "pointScale" | "renderScale" | "occlusionCulling" | "maxAccumFrames" | "temporalReprojection">>;
@@ -6982,8 +6913,7 @@ export declare interface GaussianSplatStream extends SceneNode {
     readonly boundMin: readonly [number, number, number];
     readonly boundMax: readonly [number, number, number];
     maxSplats: number;
-    screenError: number;
-}
+    screenError: number;}
 
 export declare interface GaussianSplatStreamOptions {
     maxSplats?: number;
@@ -6998,8 +6928,7 @@ export declare interface GaussianSplatStreamOptions {
     /** Minimum dwell after an accepted displayed LOD replacement. Zero disables dwell. */
     lodCooldownMs?: number;
     maxRetries?: number;
-    signal?: AbortSignal;
-}
+    signal?: AbortSignal;}
 
 export declare type GaussianSplatStreamPhase = "bootstrap" | "streaming" | "idle" | "budget-limited" | "error" | "disposed";
 
@@ -7016,13 +6945,11 @@ export declare interface GaussianSplatStreamStats {
     readonly allocatedGpuBytes: number;
     readonly fetchedBytes: number;
     readonly firstFrameMs: number | null;
-    readonly error: Error | null;
-}
+    readonly error: Error | null;}
 
 /** Public Gaussian-splatting mesh handle.  `_kind` is a brand so consumers can
  *  narrow on it; the renderable is wired up by `loadSplat()` directly. */
-export declare interface GaussianSplattingMesh extends SceneNode {
-    /** Number of splats in the cloud. */
+export declare interface GaussianSplattingMesh extends SceneNode {    /** Number of splats in the cloud. */
     readonly vertexCount: number;
     /** RGBA32F texture dimensions used for centers/covA/covB/colors. */
     readonly textureWidth: number;
@@ -7032,11 +6959,9 @@ export declare interface GaussianSplattingMesh extends SceneNode {
     boundMax: [number, number, number];
     /** Spherical-harmonics degree (0 means no view-dependent SH). Set at load
      *  time and immutable afterwards — `updateData` rejects a degree change. */
-    readonly shDegree: number;
-    /** Resolves on the first sort completion. The lab scene awaits this
+    readonly shDegree: number;    /** Resolves on the first sort completion. The lab scene awaits this
      *  before flagging `dataset.ready`. */
-    readonly firstSortReady: Promise<void>;
-    /** Raw 32-byte/splat row buffer. Mirrors BJS `splatsData` (with
+    readonly firstSortReady: Promise<void>;    /** Raw 32-byte/splat row buffer. Mirrors BJS `splatsData` (with
      *  `keepInRam:true`) — exposed for inspection + `updateData` round-trips. */
     readonly splatsData: ArrayBuffer;
     /** Replace the splat data in place. Re-uploads centres / covariance /
@@ -7089,8 +7014,7 @@ export declare interface GeometryRendererTask extends Task {
     readonly geometryWorldNormalTexture: RenderTarget | null;
     readonly geometryAlbedoTexture: RenderTarget | null;
     readonly geometryLinearVelocityTexture: RenderTarget | null;
-    readonly geometryMeshBlendTagTexture: RenderTarget | null;
-    /** Skip a mesh from the velocity attachment's previous-world tracking. */
+    readonly geometryMeshBlendTagTexture: RenderTarget | null;    /** Skip a mesh from the velocity attachment's previous-world tracking. */
     excludeFromVelocity(mesh: Mesh): void;
     /** Re-include a mesh in velocity tracking. */
     includeInVelocity(mesh: Mesh): void;
@@ -7215,8 +7139,7 @@ export declare interface GeospatialCamera extends Camera, IWorldMatrixProvider, 
     children: SceneNode[];
     parent: IWorldMatrixProvider | null;
     readonly worldMatrix: Mat4;
-    readonly worldMatrixVersion: number;
-}
+    readonly worldMatrixVersion: number;}
 
 /** Options for {@link createGeospatialCamera}. */
 export declare interface GeospatialCameraOptions {
@@ -7909,8 +7832,7 @@ export declare type GlyphBounds = {
 export declare type GlyphCurves = {
     readonly glyphId: number;
     readonly curves: readonly QuadCurve[];
-    readonly bounds: GlyphBounds;
-};
+    readonly bounds: GlyphBounds;};
 
 /** Batch of placed glyphs that all use the same curve set and font-unit-to-pixel scale. */
 export declare type GlyphRun = {
@@ -7929,8 +7851,7 @@ export declare type GlyphRun = {
  *  from them. Holds an arbitrary number of curve-sets — each curve-set gets its own atlas.
  *  Shared by reference across any number of `TextData`s that need the same glyph catalog. */
 export declare interface GlyphStorage {
-    readonly [glyphStorageBrand]: true;
-}
+    readonly [glyphStorageBrand]: true;}
 
 /** Glyph storage: per-curve-set CPU outline catalog plus the GPU atlas packed from it.
  *
@@ -7961,8 +7882,7 @@ declare const glyphStorageBrand: unique symbol;
 export declare function goToFrame(group: AnimationGroup, frame: number, engine?: EngineContext): void;
 
 /** GPU-based picker — pure state. Use pickAsync() and disposePicker() standalone functions. */
-export declare interface GpuPicker {
-}
+export declare interface GpuPicker {}
 
 /** Options for `createGridSpriteAtlas`. */
 export declare interface GridAtlasOptions {
@@ -8172,8 +8092,7 @@ export declare interface HierarchyInstancePool {
      * Prefer {@link addHierarchyInstance}, {@link removeHierarchyInstance}, and
      * {@link setHierarchyInstanceCount} over mutating this field directly.
      */
-    count: number;
-}
+    count: number;}
 
 /**
  * A {@link DynamicTexture2D} whose pixels are rasterised from a live `HTMLElement` by
@@ -8182,8 +8101,7 @@ export declare interface HierarchyInstancePool {
  */
 export declare interface HtmlTexture2D extends DynamicTexture2D {
     /** Opaque nominal brand. */
-    readonly [htmlTexture2DBrand]: true;
-}
+    readonly [htmlTexture2DBrand]: true;}
 
 declare const htmlTexture2DBrand: unique symbol;
 
@@ -8209,8 +8127,7 @@ export declare interface HtmlTexture2DOptions extends DynamicTexture2DOptions {
 /** A mounted HTML representation of an accessibility tree. */
 export declare interface HtmlTwin {
     readonly element: HTMLDivElement;
-    readonly tree: AccessibilityTree;
-}
+    readonly tree: AccessibilityTree;}
 
 /** Options for a browser representation of an accessibility tree. */
 export declare interface HtmlTwinOptions {
@@ -8463,8 +8380,7 @@ export declare interface IWorldMatrixProvider {
 /** Held physical keyboard keys, owned by one application input observer. */
 export declare interface KeyboardInput {
     /** Physical KeyboardEvent.code values, such as KeyW and ShiftLeft. */
-    readonly keys: ReadonlySet<string>;
-}
+    readonly keys: ReadonlySet<string>;}
 
 export declare interface KhrInteractivityRuntimeValueSnapshot {
     runtimeValueFingerprint?: string;
@@ -8531,8 +8447,7 @@ export declare interface LightBase extends SceneNode {
      *  Applied before the ID sets. */
     includedOnlyMeshes?: ReadonlySet<Mesh>;
     /** Shadow generator attached to this light. Set this to make the light cast shadows. */
-    shadowGenerator?: ShadowGenerator;
-}
+    shadowGenerator?: ShadowGenerator;}
 
 /** Display-only gizmo that visualizes an attached light using type-specific geometry. */
 export declare interface LightGizmo {
@@ -8541,8 +8456,7 @@ export declare interface LightGizmo {
     readonly root: SceneNode;
     readonly material: StandardMaterialProps;
     /** Currently attached light — set via `attachLightGizmoToLight`. */
-    attachedLight: LightBase | null;
-}
+    attachedLight: LightBase | null;}
 
 /** Options for the display-only light gizmo. */
 export declare interface LightGizmoOptions {
@@ -8705,8 +8619,7 @@ declare interface LoadedFlowGraph {
     readonly rightHanded?: boolean;
     /** JSON-pointer-string → resolved scene-object accessor. */
     readonly accessors: Record<string, FgAccessor>;
-    readonly resolveAccessor?: (pointer: string, scene?: SceneContext, animations?: readonly AnimationGroup[]) => FgAccessor | null;
-}
+    readonly resolveAccessor?: (pointer: string, scene?: SceneContext, animations?: readonly AnimationGroup[]) => FgAccessor | null;}
 
 /**
  * Load a Babylon.js .env environment file and upload cubemap + BRDF LUT to GPU.
@@ -9008,8 +8921,7 @@ export declare function lockPhysicsBodyRotationAxes(world: PhysicsWorld, body: P
 /** A main audio bus. Sounds route here by default. Pure state — drive it with the bus functions. */
 export declare interface MainBus {
     /** Bus name. */
-    readonly name: string;
-}
+    readonly name: string;}
 
 /** Force the container's GPU light state to re-upload next frame. Call after mutating a light's
  *  position / direction / range / intensity / diffuse / angle in place, since
@@ -9031,8 +8943,7 @@ export declare function markMeshRenderableDirty(mesh: Mesh): void;
  *  callers MUST NOT depend on the underlying storage (Float32Array vs
  *  Float64Array). Internal kernels and uploaders use the `Mat4Storage` view
  *  defined below to access the concrete typed array behind the brand. */
-export declare interface Mat4 {
-    readonly length: 16;
+export declare interface Mat4 {    readonly length: 16;
     readonly [index: number]: number;
 }
 
@@ -9040,13 +8951,11 @@ export declare interface Mat4 {
  *  material kind (Standard, PBR, Shader, Node). Concrete materials add their own
  *  user-facing properties while the shared `_buildGroup` hook lets the renderer
  *  dispatch every material through a common path. */
-export declare interface Material {
-    /** Optional human-readable name. Populated by loaders from the source asset
+export declare interface Material {    /** Optional human-readable name. Populated by loaders from the source asset
      *  (e.g. the glTF material name) so callers can look a material up by name. */
     name?: string;
     /** User metadata. glTF loads populate `metadata.gltf.extras` when source extras exist. */
-    metadata?: LiteMetadata;
-}
+    metadata?: LiteMetadata;}
 
 /** Plain-data material plugin. All behaviour is via optional function members. */
 export declare interface MaterialPlugin {
@@ -9059,8 +8968,7 @@ export declare interface MaterialPlugin {
     isEnabled?: boolean;
     /** Re-upload this plugin's Standard-material UBO values before every rendered frame.
      *  PBR plugin values already follow the material UBO's versioned update path. */
-    dynamic?: boolean;
-    /** Static defines folded into the pipeline cache key (and available to the
+    dynamic?: boolean;    /** Static defines folded into the pipeline cache key (and available to the
      *  plugin when it builds its custom code). */
     defines?: Record<string, boolean | number>;
     /** Return WGSL snippets keyed by injection point, or null. */
@@ -9135,8 +9043,7 @@ export declare interface MaterialVariantData {
  *  `_rebuildSingle` builds the right kind of Renderable — no per-family
  *  branching is required in the core render-task. */
 export declare interface MaterialView extends Material {
-    readonly source: Material;
-}
+    readonly source: Material;}
 
 /** Maximum number of scene lights packed into the shared lights UBO.
  *  Babylon.js defaults to 4 lights per material; Babylon Lite's cap is scene-wide
@@ -9178,8 +9085,7 @@ export declare interface Mesh extends SceneNode {
     /** Unique ID from source file (e.g. .babylon). Used for light include/exclude filtering. */
     id?: string;
     material: Material;
-    receiveShadows: boolean;
-    /** OBJECT-LOCAL axis-aligned bounding box of this mesh's own geometry — the box the vertex
+    receiveShadows: boolean;    /** OBJECT-LOCAL axis-aligned bounding box of this mesh's own geometry — the box the vertex
      *  buffer occupies BEFORE `worldMatrix`, and before any thin-instance matrix. Every reader
      *  composes it the same way the shaders do:
      *    plain mesh        → `worldMatrix × corner`
@@ -9217,8 +9123,7 @@ export declare interface Mesh extends SceneNode {
      *  Mutually exclusive with live `skeleton` skinning. Type-only — no module dependency. */
     vat?: VatData | null;
     /** Morph target GPU data. Type-only — no module dependency. */
-    morphTargets?: MorphTargetData | null;
-    /** User-controlled render order. Lower = drawn first within phase.
+    morphTargets?: MorphTargetData | null;    /** User-controlled render order. Lower = drawn first within phase.
      *  Only affects ordering within the opaque or transparent phase. */
     renderOrder?: number;
     /** On a transmission-enabled render task, draw this transparent mesh LAST — after the transmissive
@@ -9238,8 +9143,7 @@ export declare interface Mesh extends SceneNode {
      *  each mesh's matrix puts it. Read every frame; unset, the mesh's origin orders it as before. */
     sortOrigin?: ArrayLike<number>;
     /** Thin instance data (CPU-side). GPU buffer managed by render system. */
-    thinInstances?: ThinInstanceData | null;
-    /** Explicit opt-in that this mesh's RGBA vertex or thin-instance colours drive
+    thinInstances?: ThinInstanceData | null;    /** Explicit opt-in that this mesh's RGBA vertex or thin-instance colours drive
      *  translucency (Babylon `AbstractMesh.hasVertexAlpha`). When `true` and the mesh
      *  carries either colour source, the Standard forward path treats it as
      *  alpha-blended: source-over blending, depth-write disabled, and sorted into the
@@ -9254,8 +9158,7 @@ export declare interface Mesh extends SceneNode {
      * Packed mesh-blending tag. Undefined is equivalent to zero/disabled.
      * Bits 0..5 are the group and bits 6..7 are the radius class.
      */
-    meshBlendingTag?: number;
-}
+    meshBlendingTag?: number;}
 
 export declare enum MeshBlendDebugMode {
     Off = 0,
@@ -9442,15 +9345,13 @@ export declare interface MeshGPU {
     readonly tangentBuffer?: GPUBuffer | null;
     readonly uvBuffer: GPUBuffer;
     readonly uv2Buffer?: GPUBuffer | null;
-    readonly colorBuffer?: GPUBuffer | null;
-    readonly hasUv?: boolean;
+    readonly colorBuffer?: GPUBuffer | null;    readonly hasUv?: boolean;
     readonly hasUv2?: boolean;
     readonly hasTangent?: boolean;
     readonly hasColor?: boolean;
     readonly indexBuffer: GPUBuffer;
     readonly indexCount: number;
-    readonly indexFormat: GPUIndexFormat;
-}
+    readonly indexFormat: GPUIndexFormat;}
 
 /** CPU-visible draw information. GPU-authored counts are unknown, not capacity estimates. */
 export declare interface MeshIndexedDrawInfo {
@@ -9466,8 +9367,7 @@ export declare interface MeshLoDAsset {
     readonly metadata: MeshLoDMetadata;
     readonly diagnostics: MeshLoDDiagnostics;
     state: MeshLoDAssetState;
-    error?: MeshLoDError;
-}
+    error?: MeshLoDError;}
 
 export declare type MeshLoDAssetState = "loading" | "ready" | "recovering" | "failed" | "disposed";
 
@@ -9540,8 +9440,7 @@ export declare interface MeshLoDInstance extends SceneNode {
     readonly asset: MeshLoDAsset;
     readonly material: PbrMaterialProps;
     visible: boolean;
-    screenSpaceError?: number;
-}
+    screenSpaceError?: number;}
 
 /** Options for {@link createMeshLoDInstance}. */
 export declare interface MeshLoDInstanceOptions {
@@ -9650,8 +9549,7 @@ export declare interface MorphTargetData {
         positions: Float32Array;
         normals: Float32Array | null;
     }[];
-    readonly weights: Float32Array<ArrayBuffer>;
-}
+    readonly weights: Float32Array<ArrayBuffer>;}
 
 /** A loaded, node-bound motion controller. Create with {@link loadMotionController},
  *  drive each frame with {@link updateMotionController}. Plain data — the owner
@@ -9662,8 +9560,7 @@ export declare interface MotionController {
     /** The model root node — position/orient this at the controller's grip pose. */
     root: SceneNode;
     /** The resolved profile id (e.g. `"oculus-touch-v3"`). */
-    profileId: string;
-}
+    profileId: string;}
 
 /** Constrain movement to the surface and return a new location. */
 export declare function moveAlongNavcatSurface(manager: NavcatManager, start: NavcatLocation, end: Vec3): NavcatMoveResult;
@@ -9712,8 +9609,7 @@ export declare interface NavcatBuildOptions {
 
 /** Owned connection identity; SDK pool ID 0 is valid. */
 export declare interface NavcatConnection {
-    readonly id: number;
-}
+    readonly id: number;}
 
 /** Explicit connection between two surface positions in Lite coordinates. */
 export declare interface NavcatConnectionOptions {
@@ -9759,13 +9655,11 @@ export declare interface NavcatGeometry {
 export declare interface NavcatLocation {
     readonly nodeRef: number;
     readonly position: Vec3;
-    readonly revision: number;
-}
+    readonly revision: number;}
 
 /** Optional, exclusively owned Navcat backend. Use standalone navigation functions. */
 export declare interface NavcatManager {
-    readonly backend: "navcat";
-}
+    readonly backend: "navcat";}
 
 /** Surface-constrained movement snapshot. */
 export declare type NavcatMoveResult = {
@@ -9816,8 +9710,7 @@ export declare interface NavcatPathResult {
     complete: boolean;
     points: NavcatPathPoint[];
     nodeRefs: number[];
-    revision: number;
-}
+    revision: number;}
 
 /** Surface raycast snapshot; fraction is 1 and normal is zero on a miss. */
 export declare interface NavcatRaycastResult {
@@ -9829,12 +9722,10 @@ export declare interface NavcatRaycastResult {
 }
 
 /** Pure-state handle for a crowd. */
-export declare interface NavCrowd {
-}
+export declare interface NavCrowd {}
 
 /** Pure-state handle for the navigation plugin. */
-export declare interface NavigationPlugin {
-}
+export declare interface NavigationPlugin {}
 
 /** NavMesh build parameters (Recast solo / tiled / tile-cache navmesh config). */
 export declare interface NavMeshParameters {
@@ -9967,8 +9858,7 @@ declare interface NodeBuildState {
     usesClipPlanes: boolean;
     usesMeshAttributeExists: boolean;
     /** Set by MorphTargetsBlock for geometry-pass rejection diagnostics. */
-    usesMorphTargets: boolean;
-    /** Set by parseNodeMaterialFromSnippet when shadowGenerators are supplied.
+    usesMorphTargets: boolean;    /** Set by parseNodeMaterialFromSnippet when shadowGenerators are supplied.
      *  The pipeline allocates shadow bindings (texture + sampler + UBO) per
      *  shadow-casting light, emits light-space varyings in vs_main, and injects
      *  a `nme_computeShadowFactors` helper that LightBlock calls before the
@@ -10010,8 +9900,7 @@ declare interface NodeBuildState {
      *  matrix. Set to true when thin-instance attributes are bound. */
     hasInstances: boolean;
     /** Set by InstancesBlock.instanceID. Adds the WGSL vertex instance builtin only for graphs that read it. */
-    usesInstanceIndex: boolean;
-}
+    usesInstanceIndex: boolean;}
 
 /** Lazily loaded ClampBlock implementation. */
 export declare const nodeClampBlock: NodeMaterialBlock;
@@ -10095,8 +9984,7 @@ declare interface NodeEmitContext {
     /** Map Babylon.js connection-point flags to Lite's node value types. */
     readonly bjsTypeToNodeType: (type: number, source?: string) => NodeValueType;
     /** Access the surrounding graph (so emitters can find upstream blocks). */
-    readonly graph: NodeGraph;
-}
+    readonly graph: NodeGraph;}
 
 /** Typed WGSL expression produced by an emitter. */
 declare interface NodeExpr {
@@ -10195,14 +10083,12 @@ declare interface NodeLoopVariable {
  *  named handles for live uniform/texture updates, and dispatches rendering
  *  through the inherited `_buildGroup` hook. */
 export declare interface NodeMaterial extends Material {
-    readonly inputs: Record<string, NodeInputHandle>;
-}
+    readonly inputs: Record<string, NodeInputHandle>;}
 
 /** One explicitly selected, lazily loaded Node Material block implementation.
  * Use exported node-block descriptors rather than constructing one from its name. */
 export declare interface NodeMaterialBlock {
-    readonly className: string;
-}
+    readonly className: string;}
 
 /** Lazily loaded MatrixBuilder implementation. */
 export declare const nodeMatrixBuilder: NodeMaterialBlock;
@@ -10260,20 +10146,15 @@ export declare type NodeParticleEmitterProvider = () => Mat4;
 
 /** A built data-oriented particle set. */
 export declare interface NodeParticleSet {
-    readonly systems: ParticleSystem[];
-}
+    readonly systems: ParticleSystem[];}
 
 /** Binding returned by {@link registerNodeParticleSet2D}. */
-export declare interface NodeParticleSet2DBinding {
-    readonly bridges: readonly ParticleSprite2DBridge[];
-    active: boolean;
-}
+export declare interface NodeParticleSet2DBinding {    readonly bridges: readonly ParticleSprite2DBridge[];
+    active: boolean;}
 
 /** Managed exact-blend binding returned by {@link registerNodeParticleSet2DWithBlendModes}. */
-export declare interface NodeParticleSet2DBlendModesBinding {
-    readonly bridges: readonly ParticleSprite2DBlendModesBridge[];
-    active: boolean;
-}
+export declare interface NodeParticleSet2DBlendModesBinding {    readonly bridges: readonly ParticleSprite2DBlendModesBridge[];
+    active: boolean;}
 
 /** Lazily loaded PBRMetallicRoughnessBlock implementation. */
 export declare const nodePbrMetallicRoughnessBlock: NodeMaterialBlock;
@@ -10338,8 +10219,7 @@ export declare const nodeReplaceColorBlock: NodeMaterialBlock;
 
 /** Per-node rest pose TRS + parent link for hierarchy traversal. */
 declare interface NodeRest {
-    readonly parentIdx: number;
-    tx: number;
+    readonly parentIdx: number;    tx: number;
     ty: number;
     tz: number;
     rx: number;
@@ -10558,8 +10438,7 @@ export declare class ObservableVec3 implements Vec3 {
 }
 
 /** Opaque handle returned by `addBoxObstacle` / `addCylinderObstacle`. */
-export declare interface ObstacleHandle {
-}
+export declare interface ObstacleHandle {}
 
 /** Off-mesh connection (teleport segment) baked into the navmesh. */
 export declare interface OffMeshConnection {
@@ -10918,15 +10797,13 @@ declare interface ParticleBuffer {
     readonly colorStepR: Float32Array;
     readonly colorStepG: Float32Array;
     readonly colorStepB: Float32Array;
-    readonly colorStepA: Float32Array;
-}
+    readonly colorStepA: Float32Array;}
 
 /** A parsed node-particle graph. */
 declare interface ParticleGraph {
     readonly blocks: ReadonlyMap<number, ParsedParticleBlock>;
     /** Ids of the `SystemBlock` roots — one runtime system is built per root. */
-    readonly systemBlockIds: readonly number[];
-}
+    readonly systemBlockIds: readonly number[];}
 
 /** One logical exact-blend bridge. Mode 4 owns two ordered render-pass layers. */
 export declare interface ParticleSprite2DBlendModesBridge {
@@ -10937,8 +10814,7 @@ export declare interface ParticleSprite2DBlendModesBridge {
     readonly layers: readonly Sprite2DLayer[];
     pixelsPerUnit: number;
     originPx: [number, number];
-    invertY: boolean;
-}
+    invertY: boolean;}
 
 /**
  * Pure-state connection between one NPE system and one exclusively-owned
@@ -10992,13 +10868,11 @@ export declare interface ParticleSystem {
     createColor: ParticleStep | null;
     createColorDead: ParticleStep | null;
     /** Update steps, run in graph order on every live particle each frame. */
-    updateSteps: ParticleStep[];
-}
+    updateSteps: ParticleStep[];}
 
 /** Base interface every frame-graph pass implements: a named unit of GPU work with `_initialize` / `_execute` / `_dispose` lifecycle hooks. */
 export declare interface Pass {
-    readonly name: string;
-}
+    readonly name: string;}
 
 /** Pause playback of an animation group. */
 export declare function pauseAnimation(group: AnimationGroup): void;
@@ -11097,8 +10971,7 @@ export declare interface PbrLocalEnvironmentProbeGridOptions {
 }
 
 export declare interface PbrLocalEnvironmentProbeSet {
-    readonly probes: readonly PbrLocalEnvironmentProbe[];
-}
+    readonly probes: readonly PbrLocalEnvironmentProbe[];}
 
 export declare interface PbrLocalEnvironmentProbeSetOptions {
     readonly probes: readonly PbrLocalEnvironmentProbe[];
@@ -11120,19 +10993,16 @@ export declare interface PbrMaterialProps extends Material {
     baseColorFactor?: [number, number, number, number];
     normalTexture?: Texture2D;
     /** Normal map scale (glTF normalTexture.scale). Default 1.0. */
-    normalTextureScale?: number;
-    /** Occlusion-Roughness-Metallic packed: R=occ, G=rough, B=metal. */
+    normalTextureScale?: number;    /** Occlusion-Roughness-Metallic packed: R=occ, G=rough, B=metal. */
     ormTexture?: Texture2D;
-    emissiveTexture?: Texture2D;
-    /** KHR_materials_pbrSpecularGlossiness: RGB=specular, A=glossiness. */
+    emissiveTexture?: Texture2D;    /** KHR_materials_pbrSpecularGlossiness: RGB=specular, A=glossiness. */
     specGlossTexture?: Texture2D;
     /** Whether material is double-sided (disables back-face culling). */
     doubleSided?: boolean;
     /** Overall material alpha (0=fully transparent, 1=opaque). Default 1.0. */
     alpha?: number;
     /** Enable alpha blending (glTF alphaMode "BLEND"). Enables radianceOverAlpha + specularOverAlpha. */
-    alphaBlend?: boolean;
-    /** Scale factor for environment/IBL contribution. Default 1.0. */
+    alphaBlend?: boolean;    /** Scale factor for environment/IBL contribution. Default 1.0. */
     environmentIntensity?: number;
     /** Scale factor for direct light contribution. Default 1.0. */
     directIntensity?: number;
@@ -11155,8 +11025,7 @@ export declare interface PbrMaterialProps extends Material {
      *  which the slow path computes from this same value — so every occlusion-on-UV1 glTF
      *  material also carries `_uv2Mask`. Setting this alone (without `_uv2Mask`) does not force
      *  UV2 plumbing. */
-    occlusionTexCoord?: number;
-    /** Separate occlusion texture sampled with UV2 when occlusionTexCoord=1.
+    occlusionTexCoord?: number;    /** Separate occlusion texture sampled with UV2 when occlusionTexCoord=1.
      *  R channel is occlusion. When set, ORM.r is NOT used for occlusion. */
     occlusionTexture?: Texture2D;
     /** Tangent-space bent normal map (linear RGB, same encoding as a normal map) sampled with UV1.
@@ -11180,11 +11049,9 @@ export declare interface PbrMaterialProps extends Material {
     /** Multiply the shaded color by the lightmap instead of adding it. Default false. */
     useLightmapAsShadowmap?: boolean;
     /** Decode the sampled lightmap from sRGB to linear before composition. Default false. */
-    gammaLightmap?: boolean;
-    /** Enable specular anti-aliasing on IBL alphaG (matches BJS SPECULARAA). Default false.
+    gammaLightmap?: boolean;    /** Enable specular anti-aliasing on IBL alphaG (matches BJS SPECULARAA). Default false.
      *  Set automatically by the glTF loader for materials loaded from glTF files. */
-    enableSpecularAA?: boolean;
-    /** Optional stencil-test state baked into the main-pass pipeline. Lets this material write the stencil buffer
+    enableSpecularAA?: boolean;    /** Optional stencil-test state baked into the main-pass pipeline. Lets this material write the stencil buffer
      *  where it draws (mask) or discard where another material wrote it. Default none. See `StencilState`. */
     stencil?: StencilState;
 }
@@ -11252,10 +11119,8 @@ export declare interface PhysicsAggregateOptions {
 }
 
 /** Opaque handle to a Havok rigid body, bound to a scene node and a motion type. */
-export declare interface PhysicsBody {
-    readonly node: SceneNode;
-    readonly motionType: PhysicsMotionType;
-}
+export declare interface PhysicsBody {    readonly node: SceneNode;
+    readonly motionType: PhysicsMotionType;}
 
 /**
  * A physics-driven character controller. Create one with
@@ -11441,8 +11306,7 @@ export declare interface PhysicsCollisionInfo {
 }
 
 /** Opaque handle to a Havok constraint between two bodies. */
-export declare interface PhysicsConstraint {
-    readonly bodyA: PhysicsBody;
+export declare interface PhysicsConstraint {    readonly bodyA: PhysicsBody;
     readonly bodyB: PhysicsBody;
     readonly type: PhysicsConstraintType;
     readonly options: PhysicsConstraintOptions;
@@ -11558,8 +11422,7 @@ export declare function physicsRaycast(world: PhysicsWorld, from: Vec3, to: Vec3
 export declare type PhysicsRotationAxis = "x" | "y" | "z";
 
 /** Opaque handle to a Havok collision shape. */
-export declare interface PhysicsShape {
-}
+export declare interface PhysicsShape {}
 
 /** Readback of a shape's dynamic friction, static friction, and restitution. */
 export declare interface PhysicsShapeMaterial {
@@ -11623,8 +11486,7 @@ export declare interface PhysicsTriggerInfo {
 /** Pure-state handle for Havok Physics V2 debug rendering. */
 export declare interface PhysicsViewer {
     readonly scene: SceneContext;
-    readonly world: PhysicsWorld;
-}
+    readonly world: PhysicsWorld;}
 
 /** Options used when creating a physics debug viewer. */
 export declare interface PhysicsViewerOptions {
@@ -11633,8 +11495,7 @@ export declare interface PhysicsViewerOptions {
 }
 
 /** Pure-state handle to a Havok physics world: the WASM module, the native world, its bodies, and the timestep. */
-export declare interface PhysicsWorld {
-}
+export declare interface PhysicsWorld {}
 
 /**
  * Pick the mesh at CSS-space canvas coordinates, matching Babylon.js Scene.pick. Returns a PickingInfo.
@@ -11735,8 +11596,7 @@ export declare interface PickingInfo {
     bv: number;
     subMeshId: number;
     thinInstanceIndex: number;
-    ray: Ray | null;
-}
+    ray: Ray | null;}
 
 /** Cast a ray against an explicit mesh collection instead of a scene's registered mesh list. */
 export declare function pickMeshesWithRay(meshes: Iterable<Mesh>, ray: Ray, options?: RayPickOptions): PickingInfo;
@@ -11878,8 +11738,7 @@ export declare interface PlaneDragGizmo {
     /** When true, the plane normal rotates with the attached node each frame
      *  (local-coord mode). When false, the normal stays world-aligned. */
     useLocalCoordinates: boolean;
-    readonly materials: GizmoMaterialSet;
-}
+    readonly materials: GizmoMaterialSet;}
 
 /** Options for building a planar position drag gizmo. */
 export declare interface PlaneDragGizmoOptions {
@@ -11908,8 +11767,7 @@ export declare interface PlaneRotationGizmo {
     readonly materials: GizmoMaterialSet;
     /** ShaderMaterial driving the rotation-sector camembert visual.  Exposed so
      *  callers can change the colour at runtime. */
-    readonly rotationDisplayMaterial: ShaderMaterial;
-}
+    readonly rotationDisplayMaterial: ShaderMaterial;}
 
 /** Options for building a rotation ring constrained to a single plane. */
 export declare interface PlaneRotationGizmoOptions {
@@ -12074,8 +11932,7 @@ declare type Point3 = readonly [number, number, number];
 /** Pointer-drag behavior shared by gizmos and driven by the per-canvas dispatcher. */
 export declare interface PointerDrag {
     readonly options: Readonly<PointerDragOptions>;
-    enabled: boolean;
-    /** Fired once when a pointer-down lands on one of `_colliders`. */
+    enabled: boolean;    /** Fired once when a pointer-down lands on one of `_colliders`. */
     onDragStart: GizmoObservable<PointerDragStartEvent>;
     /** Fired on every pointer-move while a drag is active. */
     onDrag: GizmoObservable<PointerDragMoveEvent>;
@@ -12180,8 +12037,7 @@ export declare interface PointerInput {
     /** Last observed primary pointer, or null after cancellation/focus loss. */
     pointerId: number | null;
     /** Last pointer's DOM type, or empty after cancellation/focus loss. */
-    pointerType: string;
-}
+    pointerType: string;}
 
 /**
  * Controller pointer-selection as an opt-in {@link XrFeatureSpec} (Babylon.js
@@ -12283,11 +12139,9 @@ export declare interface PostProcessTask extends Task, PostProcessTaskSettings {
     clear: boolean;
     outputTexture: RenderTarget;
     /** Recompute and upload the pass's uniform buffer from current settings. Call after mutating effect parameters. */
-    updateUniforms(): void;
-}
+    updateUniforms(): void;}
 
-declare interface PostProcessTaskConfig extends PostProcessTaskSettings {
-}
+declare interface PostProcessTaskConfig extends PostProcessTaskSettings {}
 
 /** Shared user-facing settings for a post-process pass: source/target textures, sampling, alpha mode, viewport, and clear. */
 export declare interface PostProcessTaskSettings {
@@ -12381,14 +12235,12 @@ export declare interface PrePassRenderable {
 export declare type PrimaryAudioBus = AudioBus | MainBus;
 
 /** Opaque handle for an environment created by {@link loadProceduralSkyEnvironment}. */
-export declare interface ProceduralSkyEnvironment {
-}
+export declare interface ProceduralSkyEnvironment {}
 
 /** Initial procedural-sky parameters plus the BRDF lookup texture URL. */
 export declare interface ProceduralSkyEnvironmentLoadOptions extends ProceduralSkyEnvironmentOptions {
     /** URL of the BRDF lookup texture used by PBR environment lighting. */
-    readonly brdfUrl: string;
-}
+    readonly brdfUrl: string;}
 
 /** Atmospheric parameters used to generate and update a procedural sky environment. */
 export declare interface ProceduralSkyEnvironmentOptions {
@@ -12693,8 +12545,7 @@ export declare interface RectAreaLight extends LightBase {
     /** Direct intensity multiplier, without photometric conversion. */
     intensity: number;
     /** Preprocessed emitter image, or null for solid emission. Changes require a scene lighting rebuild. */
-    emissionTexture: Texture2D | null;
-}
+    emissionTexture: Texture2D | null;}
 
 /** Refraction sub-feature (KHR_materials_transmission + _volume + _ior).
  *  Presence enables frame-graph scene-texture transmission. */
@@ -12976,10 +12827,8 @@ export declare interface Renderable {
     /** Sort key for draw order (lower = drawn first). Default: 100 (opaque), 200 (transparent). */
     readonly order: number;
     /** Whether this renderable is transparent (auto-derived from material). */
-    readonly isTransparent: boolean;
-    /** Reference to the source mesh (for distance sort + material-change detection). */
-    readonly mesh?: Mesh;
-    /**
+    readonly isTransparent: boolean;    /** Reference to the source mesh (for distance sort + material-change detection). */
+    readonly mesh?: Mesh;    /**
      * Resolve target-specific GPU state (pipeline) and return a `DrawBinding` whose
      * `draw` closure captures that state. Called by the render pass task at build/insert
      * time. The scene bind group (group 0) is set once per pass by the task — renderables
@@ -13000,8 +12849,7 @@ export declare function renderAudioVisualizerFrame(viz: AudioVisualizer): void;
 /** Immutable reusable resources for one render program. */
 export declare interface RenderBindingSet {
     readonly [renderBindingSetBrand]: true;
-    readonly shader: RenderShader;
-}
+    readonly shader: RenderShader;}
 
 declare const renderBindingSetBrand: unique symbol;
 
@@ -13019,8 +12867,7 @@ export declare interface RenderDraw {
     readonly [renderDrawBrand]: true;
     readonly shader: RenderShader;
     readonly bindings: RenderBindingSet;
-    enabled: boolean;
-}
+    enabled: boolean;}
 
 declare const renderDrawBrand: unique symbol;
 
@@ -13048,8 +12895,7 @@ export declare interface RenderDrawTask extends Task {
     executionEnabled: boolean;
     /** Load op of the next frames: `true` clears, `false` keeps the target's contents. */
     clear: boolean;
-    clearColor: GPUColorDict;
-}
+    clearColor: GPUColorDict;}
 
 /** Configuration for {@link createRenderDrawTask}. */
 export declare interface RenderDrawTaskConfig {
@@ -13076,15 +12922,12 @@ export declare function renderFrame(engine: EngineContext, delta: number, surfac
  * future renderable thing) register themselves as a `RenderingContext` and
  * own their own update / record logic. Engine knows nothing of scene internals.
  */
-declare interface RenderingContext_2 {
-    /** Clear color used when this context is the first active one in a frame. */
-    clearColor: GPUColorDict;
-}
+declare interface RenderingContext_2 {    /** Clear color used when this context is the first active one in a frame. */
+    clearColor: GPUColorDict;}
 export { RenderingContext_2 as RenderingContext }
 
 /** A frame-graph pass that begins a render pass into its bound `RenderTarget`, runs an execute callback, then ends the pass. */
-export declare interface RenderPass extends Pass {
-    /** Per-frame mutable state. RenderTask mirrors live scene state
+export declare interface RenderPass extends Pass {    /** Per-frame mutable state. RenderTask mirrors live scene state
      *  (e.g. `scene.clearColor` for auto-filled tasks) into these fields
      *  before iterating its passes. */
     clearColor: GPUColorDict;
@@ -13099,8 +12942,7 @@ export declare type RenderPassExecuteFunc = (pass: GPURenderPassEncoder) => numb
 /** Immutable render program: WGSL, binding layout and fixed-function state, compiled per render-target format. */
 export declare interface RenderShader {
     readonly [renderShaderBrand]: true;
-    readonly name: string;
-}
+    readonly name: string;}
 
 declare const renderShaderBrand: unique symbol;
 
@@ -13138,8 +12980,7 @@ export declare interface RenderShaderTargetOptions {
 }
 
 /** Allocated GPU state for a render target. */
-export declare interface RenderTarget {
-}
+export declare interface RenderTarget {}
 
 /** Optional RTT depth-facade provider, such as `withSampledDepthTexture`. */
 export declare type RenderTargetDepthSampler = (engine: EngineContext, target: RenderTarget) => Texture2D;
@@ -13175,8 +13016,7 @@ export declare interface RenderTargetDescriptor {
 }
 
 /** Signature of a render target's attachment set — enough to key a GPURenderPipeline. */
-export declare interface RenderTargetSignature {
-}
+export declare interface RenderTargetSignature {}
 
 /** Surface-relative render-target dimensions. The scale is applied to the live
  *  surface backing size on every build, floored per axis, and clamped to at
@@ -13192,8 +13032,7 @@ export declare interface RenderTargetTextureResult {
     /** Color attachment, or the depth attachment for a depth-only target. */
     readonly texture: Texture2D;
     /** Sampled depth facade when explicitly requested with `withSampledDepthTexture`. */
-    readonly depthTexture: Texture2D | null;
-}
+    readonly depthTexture: Texture2D | null;}
 
 /** A frame-graph task that records a single `RenderPass`, binds the scene's `RenderTarget`, and draws renderables into it. */
 export declare interface RenderTask extends Task {
@@ -13205,8 +13044,7 @@ export declare interface RenderTask extends Task {
      *  tasks (`sharedRt`/`clr: false`), where skipping is a semantic no-op. */
     enabled?: boolean;
     /** Render tasks are scene-bound because they consume scene camera, lights, and renderables. */
-    readonly scene: SceneContext;
-}
+    readonly scene: SceneContext;}
 
 /** Configuration for `createRenderTask`: render target, clear state, optional camera override, and transmission settings. */
 export declare interface RenderTaskConfig {
@@ -13293,8 +13131,7 @@ export declare interface RenderTaskConfig {
     };
     /** Set false for an explicit render list that never auto-mirrors the scene's renderables,
      *  even while the task list is empty. Undefined preserves the default auto-mirror behavior. */
-    autoMirror?: boolean;
-}
+    autoMirror?: boolean;}
 
 /** GPU time measured for one frame-graph task in one rendered frame. */
 export declare interface RenderTaskGpuTiming {
@@ -13538,8 +13375,7 @@ declare interface ScatteringProps {
 
 /** Semantic projection owned by one scene. */
 export declare interface SceneAccessibility {
-    readonly tree: AccessibilityTree;
-}
+    readonly tree: AccessibilityTree;}
 
 /** Optional roots for transform-only objects that the rendering scene does not retain. */
 export declare interface SceneAccessibilityOptions {
@@ -13570,8 +13406,7 @@ export declare interface SceneColorGrab {
 }
 
 /** Top-level scene context — pure state, no attached methods. */
-export declare interface SceneContext extends RenderingContext_2 {
-    /** Optional display name for tooling and diagnostics. */
+export declare interface SceneContext extends RenderingContext_2 {    /** Optional display name for tooling and diagnostics. */
     name?: string;
     /** dayhike: every task of this scene makes its PBR pipelines as its draws are built (see
      *  `RenderTaskConfig.syncPipelines`): for a scene drawn once for one picture, whose own pass an application
@@ -13585,9 +13420,7 @@ export declare interface SceneContext extends RenderingContext_2 {
     readonly surface: SurfaceContext;
     clearColor: GPUColorDict;
     camera: Camera | null;
-    lights: LightBase[];
-    imageProcessing: ImageProcessingConfig;
-    /** All meshes added to the scene (standard + PBR). */
+    lights: LightBase[];    imageProcessing: ImageProcessingConfig;    /** All meshes added to the scene (standard + PBR). */
     meshes: Mesh[];
     /** Animation groups loaded from glTF or created manually. */
     animationGroups: AnimationGroup[];
@@ -13598,10 +13431,8 @@ export declare interface SceneContext extends RenderingContext_2 {
     /** Shadow generators registered on this scene. */
     shadowGenerators: ShadowGenerator[];
     /** Background material primaryColor (linear RGB). Default from Babylon createDefaultEnvironment. */
-    environmentPrimaryColor?: [number, number, number];
-    /** Fixed delta time in ms for deterministic animation. 0 = use real rAF delta. */
-    fixedDeltaMs: number;
-}
+    environmentPrimaryColor?: [number, number, number];    /** Fixed delta time in ms for deterministic animation. 0 = use real rAF delta. */
+    fixedDeltaMs: number;}
 
 /** Options passed to the scene-context factory. */
 export declare interface SceneContextOptions {
@@ -13635,16 +13466,14 @@ export declare interface SceneNode {
     readonly scaling: ObservableVec3;
     parent: IWorldMatrixProvider | null;
     readonly worldMatrix: Mat4;
-    readonly worldMatrixVersion: number;
-    /** Self-visibility. Undefined/true = visible; `false` skips render + camera AABB.
+    readonly worldMatrixVersion: number;    /** Self-visibility. Undefined/true = visible; `false` skips render + camera AABB.
      *
      *  Read-only: change it with `setMeshVisible(node, visible)`, which cascades the value to
      *  descendants and invalidates cached opaque render bundles. A plain field write would do
      *  neither, leaving a hidden mesh drawing or a revealed mesh missing. */
     readonly visible?: boolean;
     /** User metadata. glTF loads populate `metadata.gltf.extras` when source extras exist. */
-    metadata?: LiteMetadata;
-}
+    metadata?: LiteMetadata;}
 
 /** A committed membership change in one of a scene's custom-renderable collections. */
 export declare interface SceneRenderableChangeEvent<T> {
@@ -13949,8 +13778,7 @@ export declare interface SerializedEditorConnection {
     };
 }
 
-export declare interface SerializedEditorContext {
-}
+export declare interface SerializedEditorContext {}
 
 export declare interface SerializedEditorGraph {
     allBlocks: SerializedEditorBlock[];
@@ -15205,15 +15033,12 @@ export declare type ShaderDefineValue = boolean | number;
  *  with declared attributes, uniforms, samplers, external textures, and defines. Update its values
  *  via `setShaderUniform()` / `setShaderTexture()` and friends. */
 export declare interface ShaderMaterial extends Material {
-    readonly name?: string;
-    readonly vertexSource: string;
+    readonly name?: string;    readonly vertexSource: string;
     readonly fragmentSource: string;
     readonly attributes: readonly ShaderAttributeName[];
     readonly uniformDecls: readonly ShaderUniformDecl[];
-    readonly samplerDecls: readonly ShaderSamplerDecl[];
-    readonly storageBufferDecls: readonly ShaderStorageBufferDecl[];
-    readonly defines: readonly ShaderDefine[];
-    readonly needAlphaBlending: boolean;
+    readonly samplerDecls: readonly ShaderSamplerDecl[];    readonly storageBufferDecls: readonly ShaderStorageBufferDecl[];
+    readonly defines: readonly ShaderDefine[];    readonly needAlphaBlending: boolean;
     readonly blendMode: "alpha" | "additive";
     /** Explicit blend-state override (see `ShaderMaterialOptions.blend`). */
     readonly blend?: GPUBlendState;
@@ -15225,12 +15050,10 @@ export declare interface ShaderMaterial extends Material {
     readonly depthCompare: GPUCompareFunction;
     readonly depthOnlyFragment: boolean;
     readonly depthBias: number;
-    readonly depthBiasSlopeScale: number;
-    /** Optional stencil-test state baked into the main-pass pipeline (mask write / discard). Set after
+    readonly depthBiasSlopeScale: number;    /** Optional stencil-test state baked into the main-pass pipeline (mask write / discard). Set after
      *  creation (`mat.stencil = { ... }`) and call `enableMaterialStencil()` before `registerScene`. Default
      *  none. See `StencilState`. */
-    stencil?: StencilState;
-}
+    stencil?: StencilState;}
 
 /** Options describing a ShaderMaterial: WGSL sources, attributes, uniforms,
  *  samplers, external textures, defines, and blend/depth state. Passed to `createShaderMaterial()`. */
@@ -15358,8 +15181,7 @@ export declare type ShaderUniformType = "f32" | "u32" | "i32" | "vec2<f32>" | "v
 export declare type ShaderUniformValue = number | readonly number[] | Float32Array;
 
 /** Runtime state for a light's shadow generator: shadow technique, map textures, light matrix, and per-frame task hooks. */
-export declare interface ShadowGenerator {
-}
+export declare interface ShadowGenerator {}
 
 /** Options for {@link setShadowOnly}. */
 export declare interface ShadowOnlyOptions {
@@ -15507,8 +15329,7 @@ export declare function singleScatterToMultiScatterAlbedoConstants(singleScatter
  *  `setBone*` functions. */
 export declare interface Skeleton {
     /** Bones in glTF joint order (matches the skin's `joints` array). */
-    readonly bones: readonly Bone[];
-}
+    readonly bones: readonly Bone[];}
 
 /** Connects a skeleton to its GPU bone texture for per-frame updates. */
 declare interface SkeletonBinding {
@@ -15536,8 +15357,7 @@ declare interface SkeletonData {
     readonly joints1Buffer: GPUBuffer | null;
     readonly weights1Buffer: GPUBuffer | null;
     readonly joints1: Uint16Array | Uint8Array | null;
-    readonly weights1: Float32Array | null;
-}
+    readonly weights1: Float32Array | null;}
 
 /** A Subpixel Morphological Anti-Aliasing post-process task. */
 export declare interface SmaaPostProcessTask extends Task, PostProcessTaskSettings {
@@ -15625,8 +15445,7 @@ export declare interface SmaaPostProcessTaskConfig extends PostProcessTaskSettin
 }
 
 /** A decoded audio buffer ready to be played by one or more sounds. */
-export declare interface SoundBuffer {
-    /** Duration in seconds. */
+export declare interface SoundBuffer {    /** Duration in seconds. */
     readonly duration: number;
     /** Sample rate in Hz. */
     readonly sampleRate: number;
@@ -15792,8 +15611,7 @@ export declare interface SpotLight extends LightBase {
 }
 
 /** A compiled-on-demand custom sprite shader. Pure data; pass as `customShader` to `createSprite2DLayer`. */
-export declare interface Sprite2DCustomShader {
-}
+export declare interface Sprite2DCustomShader {}
 
 /** Options for {@link createSprite2DCustomShader}. */
 export declare interface Sprite2DCustomShaderOptions {
@@ -15810,8 +15628,7 @@ export declare type Sprite2DCustomTexture = CustomShaderTexture;
 export declare type Sprite2DDepthMode = "none" | "test" | "test-write";
 
 /** Stable identity for a single 2D sprite that survives swap-remove reindexing. */
-export declare interface Sprite2DHandle {
-    readonly layer: Sprite2DLayer;
+export declare interface Sprite2DHandle {    readonly layer: Sprite2DLayer;
     readonly id: number;
 }
 
@@ -15819,8 +15636,7 @@ export declare interface Sprite2DHandle {
 export declare type Sprite2DInstanceParams = readonly [number, number, number, number] | Float32Array;
 
 /** A `Sprite2DLayer` — pure data, no methods. */
-export declare interface Sprite2DLayer {
-    readonly atlas: SpriteAtlas;
+export declare interface Sprite2DLayer {    readonly atlas: SpriteAtlas;
     readonly depth: Sprite2DDepthMode;
     readonly blendMode: SpriteBlendMode;
     opacity: number;
@@ -15840,11 +15656,9 @@ export declare interface Sprite2DLayer {
      * User `fx.params` vec4 fed to a custom shader each frame; mutate via `setSprite2DShaderParams`.
      * **Absent** on plain layers (only allocated for custom-shader layers, or lazily by the setter).
      */
-    shaderParams?: [number, number, number, number];
-    /** Default NDC depth for newly added sprites; see `Sprite2DLayerOptions.layerZ`. */
+    shaderParams?: [number, number, number, number];    /** Default NDC depth for newly added sprites; see `Sprite2DLayerOptions.layerZ`. */
     layerZ: number;
-    readonly count: number;
-}
+    readonly count: number;}
 
 /** Options accepted by `createSprite2DLayer`. */
 export declare interface Sprite2DLayerOptions {
@@ -15950,20 +15764,15 @@ export declare interface Sprite2DYSortState {
     /** Bias assigned to existing and newly inserted sprites by default. */
     readonly defaultBias: number;
     /** Whether this state is currently installed on its layer. */
-    readonly enabled: boolean;
-}
+    readonly enabled: boolean;}
 
 /** Handle to a sprite animation manager attached to a scene or renderer; dispose it to detach. */
-export declare interface SpriteAnimationBinding {
-    active: boolean;
-}
+export declare interface SpriteAnimationBinding {    active: boolean;}
 
 /** Owns a set of sprite frame animations and advances them in lockstep. */
-export declare interface SpriteAnimationManager {
-    animations: SpriteFrameAnimation[];
+export declare interface SpriteAnimationManager {    animations: SpriteFrameAnimation[];
     fixedDeltaMs: number;
-    running: boolean;
-}
+    running: boolean;}
 
 /** Optional configuration for a sprite animation manager. */
 export declare interface SpriteAnimationManagerOptions {
@@ -15987,8 +15796,7 @@ export declare interface SpriteAtlas {
     readonly texture: Texture2D;
     readonly textureSizePx: readonly [number, number];
     readonly frames: readonly SpriteFrame[];
-    readonly premultipliedAlpha: boolean;
-}
+    readonly premultipliedAlpha: boolean;}
 
 /** One source frame for `createSpriteAtlasFromFrames` / `appendSpriteAtlasFrames`. The packed
  *  region is `width × height` texels. By default the source is read as a tightly-packed RGBA8
@@ -16058,8 +15866,7 @@ export declare const spriteBlendAlpha: SpriteBlendDescriptor;
  * `createSprite2DLayer({ blendMode })`. The fields are internal plumbing; treat the value
  * as opaque.
  */
-export declare interface SpriteBlendDescriptor {
-}
+export declare interface SpriteBlendDescriptor {}
 
 /**
  * Output blend mode for a sprite layer — a pure-data descriptor value. Import one of
@@ -16109,8 +15916,7 @@ export declare interface SpriteFrame {
 }
 
 /** A single frame-range animation playing on a {@link SpriteAnimationTarget}. */
-export declare interface SpriteFrameAnimation {
-    readonly target: SpriteAnimationTarget;
+export declare interface SpriteFrameAnimation {    readonly target: SpriteAnimationTarget;
     from: number;
     to: number;
     current: number;
@@ -16160,10 +15966,8 @@ export declare interface SpritePickInfo {
  * sort against 3D meshes, use `addDepthHostedSpriteLayerToScene(scene, layer)` with
  * a depth-enabled `Sprite2DLayer` instead — that route is fully owned by the scene.
  */
-export declare interface SpriteRenderer extends RenderingContext_2 {
-    /** Renderer-owned layer membership. Use `addSpriteRendererLayer` / `removeSpriteRendererLayer` to mutate. */
-    readonly layers: readonly Sprite2DLayer[];
-}
+export declare interface SpriteRenderer extends RenderingContext_2 {    /** Renderer-owned layer membership. Use `addSpriteRendererLayer` / `removeSpriteRendererLayer` to mutate. */
+    readonly layers: readonly Sprite2DLayer[];}
 
 /** Options accepted by `createSpriteRenderer`. */
 export declare interface SpriteRendererOptions {
@@ -16210,8 +16014,7 @@ export declare interface SsaoTask extends Task {
     quality: SsaoQuality;
     radius: number;
     /** Normalized strength, 0..1. */
-    intensity: number;
-}
+    intensity: number;}
 
 /** Configuration for an AO-only, full-resolution frame-graph task. */
 export declare interface SsaoTaskConfig {
@@ -16247,8 +16050,7 @@ export declare interface SsaoTemporalOptions {
 export declare interface SsaoTemporalSettings {
     enabled: boolean;
     historySamples: number;
-    resetVersion: number;
-}
+    resetVersion: number;}
 
 /** Which shader stage an emitter writes into. Neutral blocks can run in either;
  *  the walker places them in the stage of their consumer (fragment by default). */
@@ -16284,38 +16086,31 @@ export declare interface StandardMaterialProps extends Material {
     /** Optional diffuse texture. Null = solid color only. */
     diffuseTexture: Texture2D | null;
     /** Diffuse texture UV channel. 0=UV1, 1=UV2. Default 0. */
-    diffuseCoordIndex: 0 | 1;
-    /** Bump perturbation strength. Default 1.0 (maps to 1/level in BJS). */
-    bumpLevel: number;
-    /** Specular texture UV channel. 0=UV1, 1=UV2. Default 0. */
-    specularCoordIndex: 0 | 1;
-    /** Ambient texture intensity. Default 1.0. */
+    diffuseCoordIndex: 0 | 1;    /** Bump perturbation strength. Default 1.0 (maps to 1/level in BJS). */
+    bumpLevel: number;    /** Specular texture UV channel. 0=UV1, 1=UV2. Default 0. */
+    specularCoordIndex: 0 | 1;    /** Ambient texture intensity. Default 1.0. */
     ambientTexLevel: number;
     /** Ambient texture UV channel. 0=UV1, 1=UV2. Default 0. */
-    ambientCoordIndex: 0 | 1;
-    /** Lightmap intensity. Default 1.0. */
+    ambientCoordIndex: 0 | 1;    /** Lightmap intensity. Default 1.0. */
     lightmapLevel: number;
     /** Lightmap UV channel. 0=UV1, 1=UV2. Default 1 (BJS convention). */
     lightmapCoordIndex: 0 | 1;
     /** When true, the lightmap is a baked shadowmap that multiplies the final color
      *  (`color *= lightmap * level`) instead of being added. Matches BJS
      *  StandardMaterial.useLightmapAsShadowmap. Default false. */
-    useLightmapAsShadowmap: boolean;
-    /** Opacity texture intensity. Default 1.0. */
+    useLightmapAsShadowmap: boolean;    /** Opacity texture intensity. Default 1.0. */
     opacityLevel: number;
     /** When true, derive opacity from RGB luminance instead of .a channel. Default false. */
     opacityFromRGB: boolean;
     /** Alpha test cutoff. Fragments with `alpha < alphaCutOff` are discarded. Default 0 (no alpha test). */
-    alphaCutOff: number;
-    /** Reflection intensity. Default 1.0. */
+    alphaCutOff: number;    /** Reflection intensity. Default 1.0. */
     reflectionLevel: number;
     /** Reflection coordinate mode. 1=spherical, 2=planar. Default 1. */
     reflectionCoordMode: 1 | 2;
     /** UV tiling scale. Default [1, 1]. */
     uvScale: [number, number];
     /** Optional UV translation applied after scale. Missing values behave as [0, 0]. */
-    uvOffset?: [number, number];
-    /** Back-face culling. Default true (BJS convention). False = double-sided. */
+    uvOffset?: [number, number];    /** Back-face culling. Default true (BJS convention). False = double-sided. */
     backFaceCulling: boolean;
     /** When true, skip all lighting and output emissive * diffuse * baseColor. Default false. */
     disableLighting: boolean;
@@ -16371,8 +16166,7 @@ export declare interface StaticSound {
     /** Number of live instances. */
     readonly instanceCount: number;
     /** Fires when the sound finishes (all instances ended). */
-    readonly onEnded: AudioSignal<StaticSound>;
-}
+    readonly onEnded: AudioSignal<StaticSound>;}
 
 /** Options for {@link createSoundAsync}. */
 export declare interface StaticSoundOptions extends SoundBufferOptions {
@@ -16520,8 +16314,7 @@ export declare interface StorageBuffer {
     /** Opaque nominal brand. */
     readonly [storageBufferBrand]: true;
     /** Writable capacity in bytes, padded to WebGPU's four-byte alignment. */
-    readonly byteLength: number;
-}
+    readonly byteLength: number;}
 
 declare const storageBufferBrand: unique symbol;
 
@@ -16564,8 +16357,7 @@ export declare interface StreamingSound {
     /** Number of instances that have finished preloading. */
     readonly preloadCompletedCount: number;
     /** Fires when the sound finishes (all instances ended). */
-    readonly onEnded: AudioSignal<StreamingSound>;
-}
+    readonly onEnded: AudioSignal<StreamingSound>;}
 
 /** Options for {@link createStreamingSoundAsync}. */
 export declare interface StreamingSoundOptions {
@@ -16663,8 +16455,7 @@ export declare interface SurfaceContext {
      *  `GPUCanvasContext.configure()` (that is {@link _configureFormat}). */
     readonly format: GPUTextureFormat;
     /** MSAA sample count for the main render pass into this surface (1 or 4). */
-    readonly msaaSamples: number;
-    /**
+    readonly msaaSamples: number;    /**
      * Surface-owned color-only render target that wraps this canvas's swapchain texture.
      * Its `_colorTexture`/`_colorView` are re-acquired from `context.getCurrentTexture()`
      * once per frame (see `_refreshScRT`), so it is always single-sample and carries no
@@ -16679,8 +16470,7 @@ export declare interface SurfaceContext {
      *  `maxDevicePixelRatio = 1` renders at native CSS-pixel resolution (no DPR upscaling);
      *  the default `Infinity` is unclamped (full devicePixelRatio). Mutable at runtime — set
      *  before the next `resizeSurface` to take effect (mirrors Babylon `setHardwareScalingRatio`). */
-    maxDevicePixelRatio: number;
-}
+    maxDevicePixelRatio: number;}
 
 /** Options for {@link createSurface}, and for the per-surface portion of `createEngine`. */
 export declare interface SurfaceOptions {
@@ -16777,10 +16567,8 @@ export declare interface Task {
     /** Engine captured at task creation. */
     readonly engine: EngineContext;
     /** Owning scene for scene-bound tasks. Undefined for scene-less standalone frame graphs. */
-    readonly scene?: SceneContext | undefined;
-    /** Called once when the frame graph is built. Must complete synchronously. */
-    record(): void;
-    /** Optional fast path for built-in tasks that execute without recorded Pass objects. */
+    readonly scene?: SceneContext | undefined;    /** Called once when the frame graph is built. Must complete synchronously. */
+    record(): void;    /** Optional fast path for built-in tasks that execute without recorded Pass objects. */
     execute?(): number;
     /** Free all GPU resources owned by this task. */
     dispose(): void;
@@ -16808,8 +16596,7 @@ export declare interface TextData {
     readonly [textDataBrand]: true;
     /** Live, in-insertion-order view of the runs currently rendered. Mutated by
      *  `updateTextData`. Do not mutate from outside. */
-    readonly runs: readonly GlyphRun[];
-}
+    readonly runs: readonly GlyphRun[];}
 
 declare const textDataBrand: unique symbol;
 
@@ -16847,8 +16634,7 @@ export declare type TextDataUpdate = {
 };
 
 /** Pure-data 2D text layer. Mutate fields directly between frames. */
-export declare interface TextLayer {
-    readonly data: TextData;
+export declare interface TextLayer {    readonly data: TextData;
     positionPx: {
         x: number;
         y: number;
@@ -16859,8 +16645,7 @@ export declare interface TextLayer {
     opacity: number;
     /** Coverage gamma for anti-aliased edges (see `TextLayerOptions.coverageGamma`). Default 1. */
     coverageGamma: number;
-    visible: boolean;
-}
+    visible: boolean;}
 
 /** Initial placement and compositing options for a 2D text layer in a standalone text renderer. */
 export declare interface TextLayerOptions {
@@ -16903,16 +16688,14 @@ export declare type TextLayoutOptions = {
 };
 
 /** Scene renderable that draws a `TextData` block with mesh-like transform controls. */
-export declare interface TextRenderable extends Renderable {
-    readonly position: ObservableVec3;
+export declare interface TextRenderable extends Renderable {    readonly position: ObservableVec3;
     readonly rotation: EulerProxy;
     readonly rotationQuaternion: ObservableQuat;
     readonly scaling: ObservableVec3;
     /** Whole-block opacity in [0,1]. Color is supplied per-glyph by the `TextData` descriptor. */
     opacity: number;
     ignoreDepth: boolean;
-    order: number;
-}
+    order: number;}
 
 /** Initial transform and draw options for a scene-attached text renderable. */
 export declare interface TextRenderableOptions {
@@ -16932,9 +16715,7 @@ export declare interface TextRenderableOptions {
 }
 
 /** Standalone rendering context that draws sorted 2D text layers directly to the swapchain. */
-export declare interface TextRenderer extends RenderingContext_2 {
-    readonly layers: readonly TextLayer[];
-}
+export declare interface TextRenderer extends RenderingContext_2 {    readonly layers: readonly TextLayer[];}
 
 /** Options for creating a standalone text renderer that draws directly to a surface. */
 export declare interface TextRendererOptions {
@@ -16971,8 +16752,7 @@ export declare interface Texture2D {
      *  must be flipped in V when sampled with standard (y-up) UVs. Applied at
      *  UV-transform time in the material, so compressed-format textures (where
      *  in-place row flipping is impractical) remain correct. */
-    invertY?: boolean;
-}
+    invertY?: boolean;}
 
 /** A 2D texture array handle. It is a `Texture2D` (so it drops straight into
  *  `setEffectTexture` / material sampler bindings) whose `view` is created with
@@ -17172,14 +16952,8 @@ export declare interface ThinInstanceData {
      *  upload path in thin-instance-gpu.ts handles both (REQ-API-3, D5). */
     matrices: Float32Array | Float64Array;
     /** Active instance count. */
-    count: number;
-    /** Optional per-instance RGBA colors (4 floats per instance). */
-    colors?: Float32Array | null;
-    /** A material plugin's per-instance attributes (`MaterialPlugin.getInstanceAttributes`), interleaved. */
-    pluginData?: Float32Array | null;
-    /** Bump after changing `pluginData` in place: the whole array is written again at the next frame, whether the mesh is shown or hidden. `markThinInstancePluginData` bumps it and names the range that changed. */
-    pluginVersion?: number;
-}
+    count: number;    /** Optional per-instance RGBA colors (4 floats per instance). */
+    colors?: Float32Array | null;    /** A material plugin's per-instance attributes (`MaterialPlugin.getInstanceAttributes`), interleaved. */    pluginData?: Float32Array | null;    /** Bump after changing `pluginData` in place: the whole array is written again at the next frame, whether the mesh is shown or hidden. `markThinInstancePluginData` bumps it and names the range that changed. */    pluginVersion?: number;}
 
 /** Options for `setThinInstanceLodPartner`. */
 export declare interface ThinInstanceLodPartnerOptions {
@@ -17359,16 +17133,14 @@ export declare interface TubeOptions {
     arc?: number;
 }
 
-declare interface UboField {
-}
+declare interface UboField {}
 
 /** A GPU uniform allocation exposed without leaking its WebGPU handle. */
 export declare interface UniformBuffer {
     /** Opaque nominal brand. */
     readonly [uniformBufferBrand]: true;
     /** Writable capacity in bytes, padded to 16 bytes. */
-    readonly byteLength: number;
-}
+    readonly byteLength: number;}
 
 declare const uniformBufferBrand: unique symbol;
 
@@ -17379,8 +17151,7 @@ export declare interface UniformBufferOptions {
 
 /** A frame-graph task that draws a `UniformEffectWrapper` as a fullscreen pass into a render target. */
 export declare interface UniformEffectRenderTask extends Task {
-    readonly name: string;
-}
+    readonly name: string;}
 
 /** Configuration for `createUniformEffectRenderTask`: the uniform effect to draw, its render target, and optional clear state. */
 export declare interface UniformEffectRenderTaskConfig {
@@ -17419,8 +17190,7 @@ export declare function unlockAudioEngineAsync(engine: AudioEngine): Promise<voi
 export declare function unlockPhysicsBodyRotationAxes(world: PhysicsWorld, body: PhysicsBody, axes: readonly PhysicsRotationAxis[]): void;
 
 /** Unmute UI handle. Pure state — driven by the unmute-UI functions. */
-export declare interface UnmuteUI {
-}
+export declare interface UnmuteUI {}
 
 /** Options for {@link createUnmuteUI}. */
 export declare interface UnmuteUIOptions {
@@ -17774,8 +17544,7 @@ export declare function uploadKtx2Texture2DArrayFromBuffers(engine: EngineContex
 
 /** Scene-independent USD result. Pass to `addToScene`; remove before calling {@link disposeUsd}. */
 export declare interface UsdAssetContainer extends AssetContainer {
-    diagnostics: UsdDiagnostics;
-}
+    diagnostics: UsdDiagnostics;}
 
 /** Binary USD root or supporting-file input. */
 export declare type UsdBinaryInput = ArrayBuffer | ArrayBufferView | Blob;
@@ -17844,8 +17613,7 @@ declare interface VariantMeshEntry {
     material: AnyMaterial;
 }
 
-declare interface Varying {
-}
+declare interface Varying {}
 
 /** Optional extras to capture while baking (nothing is captured unless requested). */
 export declare interface VatBakeOptions {
@@ -17886,8 +17654,7 @@ export declare interface VatBakeResult {
      *  that row, so a consumer can attach rigid geometry to a joint — `instance · mesh.world · boneMatrix · p`
      *  — and stay in lockstep with what the VAT vertex path renders. A requested index outside the skeleton's
      *  bone range is absent from the record. */
-    readonly boneMatrices?: Record<number, Float32Array>;
-}
+    readonly boneMatrices?: Record<number, Float32Array>;}
 
 /** How a baked table holds a bone's matrix, in `rgba32float` texels a row: `"matrix"` (the default) is the whole matrix, four texels;
  *  `"rows"` its first three rows, three texels, exact (the fourth row is 0,0,0,1); `"rigid"` a unit quaternion, a translation and one
@@ -17939,14 +17706,12 @@ declare interface VatData {
     readonly jointsBuffer: GPUBuffer;
     readonly weightsBuffer: GPUBuffer;
     readonly joints1Buffer: GPUBuffer | null;
-    readonly weights1Buffer: GPUBuffer | null;
-    /** Optional per-instance VAT params texture (rgba32float, (2*instanceCount) x 1): TWO texels per
+    readonly weights1Buffer: GPUBuffer | null;    /** Optional per-instance VAT params texture (rgba32float, (2*instanceCount) x 1): TWO texels per
      *  thin-instance — A=(fromRow,toRow,offset,fps), B=(fromRow,toRow,blend,fps) — so each instance plays
      *  its own clip + phase (and can blend two clips) from the one shared baked texture. Present + the mesh
      *  thin-instanced ⇒ the VAT vertex path reads its frame rows from this texture indexed by
      *  `@builtin(instance_index)` instead of the shared settings UBO. Set via the VatHandle. */
-    instanceTexture?: GPUTexture | null;
-}
+    instanceTexture?: GPUTexture | null;}
 
 /** Runtime VAT playback handle for one mesh (the analogue of BJS BakedVertexAnimationManager + the
  *  per-mesh settings). Advance `update()` each frame; set the active clip with `play()`. */
@@ -18011,8 +17776,7 @@ export declare interface Vec4 {
 /** Babylon Lite version string. */
 export declare const VERSION: string;
 
-declare interface VertexAttribute {
-}
+declare interface VertexAttribute {}
 
 /** Resolve when every GPU command submitted before this call has completed.
  *  This does not wait for deferred resource releases; use `waitForGpuResourceRetirements` for teardown.
@@ -18115,8 +17879,7 @@ export declare interface XrButtonState {
  */
 export declare interface XrCamera extends Camera {
     /** Which eye this camera renders (`"left"`, `"right"`, or `"none"` for mono). */
-    readonly eye: XrEye;
-}
+    readonly eye: XrEye;}
 
 /**
  * Decoded `xr-standard` controller state for one input source. Every field is
@@ -18166,8 +17929,7 @@ export declare interface XrControllerModelOptions {
 /** A controller-model manager. Create with {@link createXrControllerModels}, drive
  *  with {@link updateXrControllerModels} each XR frame, release with
  *  {@link disposeXrControllerModels}. */
-export declare interface XrControllerModels {
-}
+export declare interface XrControllerModels {}
 
 /**
  * Which eye a view renders. Structurally identical to the DOM `XREye` alias, but
@@ -18281,8 +18043,7 @@ export declare type XrHandJointMeshFactory = (engine: EngineContext, scene: Scen
 
 /** A hand-tracking manager. Create with {@link createXrHandTracking}, drive with
  *  {@link updateXrHandTracking} each XR frame, release with {@link disposeXrHandTracking}. */
-export declare interface XrHandTracking {
-}
+export declare interface XrHandTracking {}
 
 /** Options for {@link handTracking} / {@link createXrHandTracking}. */
 export declare interface XrHandTrackingOptions {
@@ -18328,8 +18089,7 @@ export declare interface XrInputCallbacks {
 /** Tracks XR input sources for a session and surfaces their poses + events. */
 export declare interface XrInputManager {
     /** Live list of tracked input sources (kept in sync with the session). */
-    readonly inputSources: readonly XrInputSource[];
-}
+    readonly inputSources: readonly XrInputSource[];}
 
 /**
  * XR input sources — controller / hand target-ray + grip poses and
@@ -18372,8 +18132,7 @@ export declare interface XrMotionControllerProfileOptions {
 
 /** A controller pointer manager. Create with {@link createXrPointer}, drive with
  *  {@link updateXrPointer} each XR frame, and release with {@link disposeXrPointer}. */
-export declare interface XrPointer {
-}
+export declare interface XrPointer {}
 
 /** Options for {@link createXrPointer}. */
 export declare interface XrPointerOptions {
@@ -18436,8 +18195,7 @@ export declare interface XrSessionContext {
     /** Per-eye cameras, in `XRViewerPose.views` order. Populated on the first frame. */
     readonly cameras: readonly XrCamera[];
     /** Input manager, or `null` when input tracking is disabled. */
-    readonly input: XrInputManager | null;
-}
+    readonly input: XrInputManager | null;}
 
 /** WebXR session modes Babylon Lite supports. */
 export declare type XrSessionMode = "immersive-vr" | "immersive-ar";
@@ -18484,8 +18242,7 @@ export declare type XrTargetRayMode = "gaze" | "tracked-pointer" | "screen" | "t
 
 /** A teleportation manager. Create with {@link createXrTeleportation}, drive with
  *  {@link updateXrTeleportation} each XR frame, release with {@link disposeXrTeleportation}. */
-export declare interface XrTeleportation {
-}
+export declare interface XrTeleportation {}
 
 /** Options for {@link teleportation} / {@link createXrTeleportation}. */
 export declare interface XrTeleportationOptions {
