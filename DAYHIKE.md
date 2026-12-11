@@ -534,10 +534,19 @@ after its world was built, and the cold open had compiled 59 pipelines a second 
   A shader material's pipelines are cached by the material unless `enableShaderMaterialPipelineSharing` is on, so a new engine's new
   shader materials make theirs again on a kept device too.
 
-Both were proved on a stand-in device: with `keepDevice` the device is not destroyed, its claim is cleared, it has no error listener left
+- **A device kept for the next engine can keep its shared model textures: `holdSharedTextures`.** A KTX2 texture loaded with
+  `shareTextures` is found by a later load through its bytes only while a holder has it, and the first engine's holders let go of every
+  one as it is disposed. `holdSharedTextures(engine)` adds a holder to every texture of the device's store that a holder still has, each
+  through a `Texture2D` of its own, and its `release` lets go of each once; an upload not finished is not held.
+
+The first two were proved on a stand-in device: with `keepDevice` the device is not destroyed, its claim is cleared, it has no error listener left
 and the engine's recovery no longer watches it; unset, `undefined` and `{}` destroy it once each. The PBR bindings asked for after the last
 scene is let go under a page hold are the same object; after the page lets go (twice) they are new; another device makes new ones while
 held; and a page that lets go while a scene holds the cache leaves it.
+The third with a stand-in decoder: of two textures loaded with the option and held, each holder is a `Texture2D` of its own over the
+same GPU texture; both outlive their first holders; a load of the first's bytes on another engine of the device gets that texture and
+makes none; `release` (twice) destroys the one no load found and leaves the found one with its new holder, which destroys it as it lets
+go; a texture no holder has and a load without the option are not held.
 
 Not patched, considered: skipping `uploadMeshes`'s wait for the two mip-blit pipelines when every image of a file is KTX2. On a kept
 device the pipelines are made already and the wait is a resolved promise; on a fresh device it would save the two compiles before a model's
