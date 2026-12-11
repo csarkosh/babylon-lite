@@ -23,7 +23,7 @@ needed, the sixth's what the game costs as it streams its world past a moving ca
 what the game's passes cost: a pass broken only on a frame that reads what lies behind a surface, a
 pass with its own word on what it draws, one part of a picture drawn in place; the eighth's what a
 load makes twice and what a mesh written in place costs a frame; the ninth's what a load holds the
-browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory; the eleventh's what a mesh's normals, colours and indices hold; the twelfth's what a model's textures hold.
+browser's GPU thread with while it compiles pipelines; the tenth's what a baked animation table holds in the browser's GPU memory; the eleventh's what a mesh's normals, colours and indices hold; the twelfth's what a model's textures hold; the fourteenth's what one engine hands the next on the same page.
 
 Patches so far. Tag `v1.39.3-dayhike.1`:
 
@@ -513,3 +513,33 @@ game's branch, three runs each on the high and low tiers):
   as it was. In Port Ashford the six people's tables are the same bytes by both (hashes of what `writeTexture` is given).
   With the game baking 4 ms a frame, the worst frame while its people arrive fell from 289 to 361 ms to 67 to 186 ms on the
   high tier (269 to 460 to 47 to 53 ms on low), and the last of them landed 2 to 6 s later on high and no later on low.
+
+Not tagged yet, for the fourteenth state, counted on Port Ashford's hand-off from its cold open to its drive-in, two engines one after
+the other on one page and one tier. On a phone (Mali-G715, Vulkan) the drive-in's first frame with no pipeline compiling came about 1.7 s
+after its world was built, and the cold open had compiled 59 pipelines a second earlier on a device it then destroyed:
+
+- **An engine can be let go of with its device kept for the next: the `keepDevice` option of `disposeEngine`.** `disposeEngine` destroyed
+  the device, so each engine of a page made its pipelines, shader modules, samplers, mip-blit pipelines and shared KTX2 textures again.
+  With `keepDevice` it releases what it did (retirements, surfaces, managed resources, storage buffers) and leaves the device: the
+  engine's uncaptured-error listener is removed from it, its loss callbacks and device-lost recovery stop watching it, and its claim is
+  cleared, so `createEngine(canvas, { device: engine.device })` accepts it and `disposeDevice` destroys it. Lite keeps nothing else on a
+  device object. The caches that outlive an engine on a kept device are keyed by the device and hold pipelines, layouts, shader modules
+  and samplers, which nothing destroys, or shared KTX2 textures, counted by holder; the buffers and textures an engine owns are its own
+  (`registerManagedResourceDisposer`, storage buffers) and go with it as before. A device-keyed texture an application loaded by URL
+  (`loadTexture2D`, `loadCubeTexture`) or an area light's tables stay on a kept device until it is destroyed. Unset, `undefined` or
+  `{}`, the device is destroyed as it was.
+- **The page can hold the PBR pipeline cache while a device is kept: `keepPbrPipelineCache`.** The cache is cleared when the last scene
+  that draws with PBR is let go, which on a hand-off is between one engine's last scene and the next engine's first. The page counts as a
+  holder until the returned function is called; the cache is cleared then if no scene holds it, and a different device still clears it.
+  A shader material's pipelines are cached by the material unless `enableShaderMaterialPipelineSharing` is on, so a new engine's new
+  shader materials make theirs again on a kept device too.
+
+Both were proved on a stand-in device: with `keepDevice` the device is not destroyed, its claim is cleared, it has no error listener left
+and the engine's recovery no longer watches it; unset, `undefined` and `{}` destroy it once each. The PBR bindings asked for after the last
+scene is let go under a page hold are the same object; after the page lets go (twice) they are new; another device makes new ones while
+held; and a page that lets go while a scene holds the cache leaves it.
+
+Not patched, considered: skipping `uploadMeshes`'s wait for the two mip-blit pipelines when every image of a file is KTX2. On a kept
+device the pipelines are made already and the wait is a resolved promise; on a fresh device it would save the two compiles before a model's
+first upload, but a composite occlusion-metal-roughness map is made from two images and uploaded with generated levels, which the check
+would have to see through.
