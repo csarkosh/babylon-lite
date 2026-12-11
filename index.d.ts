@@ -5480,6 +5480,20 @@ export declare function whenPbrPipelinesIdle(): Promise<void>;
  *  the cache is cleared then if no scene holds it. Letting go twice is harmless. A different device still clears it. */
 export declare function keepPbrPipelineCache(): () => void;
 
+/** One more holder on every KTX2 texture that `loadGltf`'s `shareTextures` made on the engine's device and a holder still
+ *  has, for a device kept for another engine (`disposeEngine(engine, { keepDevice: true })`): the textures outlive the
+ *  first engine's holders, and a load on the next engine finds each by its bytes (same colour space and cap) and uploads
+ *  nothing. Each is held by a `Texture2D` of its own, listed in `textures`; `release` lets go of each once, and a second
+ *  call does nothing. An upload not finished yet is not held. */
+export declare function holdSharedTextures(engine: EngineContext): SharedTexturesHold;
+
+/** What {@link holdSharedTextures} holds, and the function that lets go of it. */
+export declare interface SharedTexturesHold {
+    /** The holder's own `Texture2D` of each texture held. */
+    readonly textures: readonly Texture2D[];
+    release(): void;
+}
+
 /** dayhike: make a forward pass's ShaderMaterial render pipelines off the main thread, as
  *  `enableAsyncPbrPipelines` makes the PBR ones: a mesh whose pipeline is compiling is left out of a task
  *  that may wait and joins it on the frame after the pipeline is ready, whenever its material joined the
