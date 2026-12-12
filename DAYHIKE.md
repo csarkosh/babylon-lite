@@ -514,7 +514,7 @@ game's branch, three runs each on the high and low tiers):
   With the game baking 4 ms a frame, the worst frame while its people arrive fell from 289 to 361 ms to 67 to 186 ms on the
   high tier (269 to 460 to 47 to 53 ms on low), and the last of them landed 2 to 6 s later on high and no later on low.
 
-Not tagged yet, for the fourteenth state, counted on Port Ashford's hand-off from its cold open to its drive-in, two engines one after
+Tag `v1.39.3-dayhike.14`, proved on stand-ins and not yet in a browser, counted on Port Ashford's hand-off from its cold open to its drive-in, two engines one after
 the other on one page and one tier. On a phone (Mali-G715, Vulkan) the drive-in's first frame with no pipeline compiling came about 1.7 s
 after its world was built, and the cold open had compiled 59 pipelines a second earlier on a device it then destroyed:
 
